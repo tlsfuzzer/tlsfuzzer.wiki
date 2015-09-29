@@ -2,4 +2,6 @@ Some of the bugs that were found or for which convenient reproducers were create
 
 # State machine issues
 * handling multiplexed Application Data and Hanshake messages during renegotiation: [OpenSSL Bug #3712](https://rt.openssl.org/Ticket/Display.html?id=3712&user=guest&pass=guest), [GnuTLS Bug #39](https://gitlab.com/gnutls/gnutls/issues/39), [Mozilla Bug #1208474](https://bugzilla.mozilla.org/show_bug.cgi?id=1208474)
+
+# Message parser issues
 * handling big Client Hello messages [OpenSSL Bug #4063](https://rt.openssl.org/Ticket/Display.html?id=4063&user=guest&pass=guest)
