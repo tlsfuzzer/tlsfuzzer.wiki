@@ -5,3 +5,4 @@ Some of the bugs that were found or for which convenient reproducers were create
 
 # Message parser issues
 * handling big Client Hello messages [OpenSSL Bug #4063](https://rt.openssl.org/Ticket/Display.html?id=4063&user=guest&pass=guest)
+* handling malformed Client Hello (extensions.length, messages length) [OpenSSL Bug #4069](https://rt.openssl.org/Ticket/Display.html?id=4069&user=guest&pass=guest)
