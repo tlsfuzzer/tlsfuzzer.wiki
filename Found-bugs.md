@@ -7,4 +7,5 @@ Some of the bugs that were found or for which convenient reproducers were create
 * handling big Client Hello messages [OpenSSL Bug #4063](https://rt.openssl.org/Ticket/Display.html?id=4063&user=guest&pass=guest)
 * handling malformed Client Hello (extensions.length, message length) [OpenSSL Bug #4069](https://rt.openssl.org/Ticket/Display.html?id=4069&user=guest&pass=guest), [GnuTLS Bug #40](https://gitlab.com/gnutls/gnutls/issues/40)
 * handling malformed Client Hello (client_version) [GnuTLS Bug #42](https://gitlab.com/gnutls/gnutls/issues/42)
+* handling malformed Client Hello (session_id) [Mozilla Bug #1212915](https://bugzilla.mozilla.org/show_bug.cgi?id=1212915)
 * handling malformed Client Key Exchange (Handshake.length) [Mozilla Bug #1210782](https://bugzilla.mozilla.org/show_bug.cgi?id=1210782)
