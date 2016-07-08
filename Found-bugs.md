@@ -10,3 +10,4 @@ Some of the bugs that were found or for which convenient reproducers were create
 * handling malformed Client Hello (session_id) [Mozilla Bug #1212915](https://bugzilla.mozilla.org/show_bug.cgi?id=1212915), [OpenSSL Bug #4080](https://rt.openssl.org/Ticket/Display.html?id=4080&user=guest&pass=guest)
 * handling malformed Client Key Exchange (Handshake.length) [Mozilla Bug #1210782](https://bugzilla.mozilla.org/show_bug.cgi?id=1210782)
 * handling malformed Client Key Exchange (DHE key exchange) [OpenSSL Bug #4511](https://rt.openssl.org/Ticket/Display.html?id=4511&user=guest&pass=guest), [GnuTLS Bug #84](https://gitlab.com/gnutls/gnutls/issues/84), [Mozilla Bug #1264963](https://bugzilla.mozilla.org/show_bug.cgi?id=1264963)
+* handling malformed Client Key Exchange (ECDHE key exchange) [OpenSSL Bug #4610](https://rt.openssl.org/Ticket/Display.html?id=4610&user=guest&pass=guest)
