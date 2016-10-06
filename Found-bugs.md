@@ -12,3 +12,4 @@ Some of the bugs that were found or for which convenient reproducers were create
 * handling malformed Client Key Exchange (invalid encrypted premaster secret) [OpenSSL Bug #4623](http://rt.openssl.org/Ticket/Display.html?id=4623&user=guest&pass=guest)
 * handling malformed Client Key Exchange (DHE key exchange) [OpenSSL Bug #4511](https://rt.openssl.org/Ticket/Display.html?id=4511&user=guest&pass=guest), [GnuTLS Bug #84](https://gitlab.com/gnutls/gnutls/issues/84), [Mozilla Bug #1264963](https://bugzilla.mozilla.org/show_bug.cgi?id=1264963)
 * handling malformed Client Key Exchange (ECDHE key exchange) [OpenSSL Bug #4610](https://rt.openssl.org/Ticket/Display.html?id=4610&user=guest&pass=guest)
+* GnuTLS doesn't parse full list of extensions in Client Hello [GnuTLS Bug #84](https://gitlab.com/gnutls/gnutls/issues/84)
