@@ -1,0 +1,10 @@
+Tests in TLS are quite complex as there can be multiple interactions between different features enabled or disabled.
+
+This is a list of things that is good to keep in mind when creating a script.
+
+* **sanity check** - simple configuration to check if connection with server is working and that server continues to work after all tests are finished
+* **renegotiation** - check how feature interacts with renegotiation, does it too need to be advertised in the renegotiated session, can it use different settings in it, can it be omitted?
+* **resumption** - check how feature interacts with session resumption, does it need to be advertised in the resumed client hello, does the server need to advertise it in resumed session, can it use different settings in resumed session?
+* **undefined codepoints** - can it be used with undefined code points (see for example at signature_algorithms extension), are they ignored by server, what happens if the connection has only undefined (essentially unknown to server) points
+* **disabled codepoints** - are the disabled codepoints not causing issues when they are advertised with good codepoints (e.g. MD5 hashes in signature_algorithms)
+* **PRF interaction** - for features that depend on master secret calculation, do they work as expected with ciphers that use "protocol default PRF", SHA-256 or SHA-384 as PRF
