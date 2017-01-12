@@ -3,6 +3,9 @@ Some of the bugs that were found or for which convenient reproducers were create
 # Security issues
 * Small subgroup attacks on NSS: [CVE-2016-8635](https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2016-8635)
 
+# Interoperability issues
+* Selecting x25519 by default for ECDHE in case client does not include supported_groups extension: [OpenSSL Bug #2219](https://github.com/openssl/openssl/issues/2219), [NSS Bug #1330612](https://bugzilla.mozilla.org/show_bug.cgi?id=1330612)
+
 # State machine issues
 * handling multiplexed Application Data and Hanshake messages during renegotiation: [OpenSSL Bug #3712](https://rt.openssl.org/Ticket/Display.html?id=3712&user=guest&pass=guest), [GnuTLS Bug #39](https://gitlab.com/gnutls/gnutls/issues/39), [Mozilla Bug #1208474](https://bugzilla.mozilla.org/show_bug.cgi?id=1208474)
 
