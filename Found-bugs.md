@@ -20,7 +20,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * handling malformed Client Key Exchange (ECDHE key exchange) [OpenSSL Bug #4610](https://rt.openssl.org/Ticket/Display.html?id=4610&user=guest&pass=guest)
 * GnuTLS doesn't parse full list of extensions in Client Hello [GnuTLS Bug #84](https://gitlab.com/gnutls/gnutls/issues/84)
 
-Extension handling issues
+# Extension handling issues
 * OpenSSL does not correctly parse or verify server_name extension [OpenSSL Bug #1771](https://github.com/openssl/openssl/issues/1771)
 * NSS does not comply with RFC 7919 MUST requirement with regards to mismatch between supported FFDHE groups [NSS Bug #1330618](https://bugzilla.mozilla.org/show_bug.cgi?id=1330618)
 * NSS does not handle malformed ALPN extensions correctly [NSS Bug #1330615](https://bugzilla.mozilla.org/show_bug.cgi?id=1330615)
