@@ -9,4 +9,4 @@ This is a list of things that is good to keep in mind when creating a script.
 * **disabled codepoints** - are the disabled codepoints not causing issues when they are advertised with good codepoints (e.g. MD5 hashes in signature_algorithms)
 * **empty values** - a lot of arrays in TLS have minimal length, check if such empty values are rejected
 * **PRF interaction** - for features that depend on master secret calculation, do they work as expected with ciphers that use "protocol default PRF", SHA-256 or SHA-384 as PRF
-* **padded/truncated values** - check if values like extension payloads or array elements are not accepted when they have less data than expected or more data than should
+* **padded/truncated values** - check if values like extension payloads or array elements are not accepted when they have less data than expected or more data than they should (i.e. mismatch between different length fields)
