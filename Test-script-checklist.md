@@ -12,3 +12,4 @@ This is a list of things that is good to keep in mind when creating a script.
 * **PRF interaction** - for features that depend on master secret calculation, do they work as expected with ciphers that use "protocol default PRF", SHA-256 or SHA-384 as PRF
 * **padded/truncated values** - check if values like extension payloads or array elements are not accepted when they have less data than expected or more data than they should (i.e. mismatch between different length fields)
 * **impossible lengths** - for lists of same sized items, some sizes are impossible, like odd lengths for CH cipher list or `signature_algorithms` list of schemes, check if this kind of values are rejected (including one-byte payload)
+* **HRR interation** - if the extension is sent in ClientHello verify that a modified version of it in 2nd ClientHello is detected and the same checks are being performed on it
