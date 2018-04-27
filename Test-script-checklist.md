@@ -8,7 +8,7 @@ This is a list of things that is good to keep in mind when creating a script.
 * **undefined codepoints** - can it be used with undefined code points (see for example at signature_algorithms extension), are they ignored by server, what happens if the connection has only undefined (essentially unknown to server) points; use the undefined code points _first_ then place well known - after all if new stuff is added, it should be more secure than the old stuff...
 * **disabled codepoints** - are the disabled codepoints not causing issues when they are advertised with good codepoints (e.g. MD5 hashes in signature_algorithms)
 * **duplicated codepoints** - are duplicated entries (items with the same values) allowed for the field, if not, are they rejected?
-* **empty values** - a lot of arrays in TLS have minimal length, check if such empty values are rejected
+* **empty values** - a lot of arrays in TLS have minimal length greater than zero, check if such empty values are rejected
 * **PRF interaction** - for features that depend on master secret calculation, do they work as expected with ciphers that use "protocol default PRF", SHA-256 or SHA-384 as PRF
 * **padded/truncated values** - check if values like extension payloads or array elements are not accepted when they have less data than expected or more data than they should (i.e. mismatch between different length fields)
 * **impossible lengths** - for lists of same sized items, some sizes are impossible, like odd lengths for CH cipher list or `signature_algorithms` list of schemes, check if this kind of values are rejected (including one-byte payload)
