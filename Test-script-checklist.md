@@ -5,6 +5,7 @@ This is a list of things that is good to keep in mind when creating a script.
 * **sanity check** - simple configuration to check if connection with server is working and that server continues to work after all tests are finished
 * **renegotiation** - check how feature interacts with renegotiation, does it too need to be advertised in the renegotiated session, can it use different settings in it, can it be omitted? (only for TLS 1.2 and earlier)
 * **resumption** - check how feature interacts with session resumption, does it need to be advertised in the resumed client hello, does the server need to advertise it in resumed session, can it use different settings in resumed session?
+  * does the test include SessionID based resumption, ticket based resumption (TLS 1.2) and PSK based resumption (TLS 1.3)?
 * **undefined codepoints** - can it be used with undefined code points (see for example at signature_algorithms extension), are they ignored by server, what happens if the connection has only undefined (essentially unknown to server) points; use the undefined code points _first_ then place well known – after all if new types are added, they should be more secure than the old types...
 * **disabled codepoints** - are the disabled codepoints not causing issues when they are advertised together with the good codepoints (e.g. MD5 hashes in signature_algorithms)
 * **duplicated codepoints** - are duplicated entries (items with the same values) allowed for the field, if not, are they rejected?
