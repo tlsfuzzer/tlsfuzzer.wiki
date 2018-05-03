@@ -11,6 +11,7 @@ This is a list of things that is good to keep in mind when creating a script.
 * **duplicated codepoints** - are duplicated entries (items with the same values) allowed for the field, if not, are they rejected?
 * **empty values** - a lot of arrays in TLS have minimal length greater than zero, check if such empty values are rejected
 * **PRF interaction** - for features that depend on master secret calculation, do they work as expected with ciphers that use "protocol default PRF" (TLS 1.1 ciphers in TLS 1.2), SHA-256 or SHA-384 as PRF?
-* **padded/truncated values** - check if values like extension payloads or array elements are not accepted when they have less data than expected or more data than they should (i.e. mismatch between different length fields)
+* **padded/truncated lengths** - check if values like extension payloads or array elements are not accepted when they have less data than expected or more data than they should (i.e. mismatch between different length fields)
+* **padded/truncated data** - for fields like signatures or finished values, the data needs to be of very specific size, check if it is padded or truncated (either left or right, both for padding and truncation), it is rejected
 * **impossible lengths** - for lists of same sized items, some sizes are impossible, like odd lengths for CH cipher list or `signature_algorithms` list of schemes, check if this kind of values are rejected (including one-byte payload)
 * **HRR interation** - if the extension is sent in ClientHello and affects TLS 1.3 sessions, verify that a modified version of it in 2nd ClientHello is detected (and likely rejected) and the same checks are being performed on it
