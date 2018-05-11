@@ -16,3 +16,5 @@ This is a list of things that is good to keep in mind when creating a script.
 * **padded/truncated data** - for fields like signatures or finished values, the data needs to be of very specific size, check if it is padded or truncated (either left or right, both for padding and truncation, and completely omitted, length included), it is rejected
 * **impossible lengths** - for lists of same sized items, some sizes are impossible, like odd lengths for CH cipher list or `signature_algorithms` list of schemes, check if this kind of values are rejected (including one-byte payload)
 * **HRR interation** - if the extension is sent in ClientHello and affects TLS 1.3 sessions, verify that a modified version of it in 2nd ClientHello is detected (and likely rejected) and the same checks are being performed on it
+* **documentation** - does the script describe (in _printed_ messages) what is the general purpose of the script?
+* **version** - does the script report the version of the performed tests? (this should be a monotonic value increased with every change to the test scenarios)
