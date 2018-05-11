@@ -3,6 +3,7 @@ Tests in TLS are quite complex as there can be multiple interactions between dif
 This is a list of things that is good to keep in mind when creating a script.
 
 * **sanity check** - simple configuration to check if connection with server is working and that server continues to work after all tests are finished
+* **specific alert** - when testing for error conditions, the `ExpectAlert` expects one and specific value for the alert (with one exception, instead of `handshake_failure` it sometimes is OK to send `insufficient_security`); test will fail if the server did not send an alert (with the exception of `close_notify` alert)
 * **renegotiation** - check how feature interacts with renegotiation, does it too need to be advertised in the renegotiated session, can it use different settings in it, can it be omitted? (only for TLS 1.2 and earlier)
 * **resumption** - check how feature interacts with session resumption, does it need to be advertised in the resumed client hello, does the server need to advertise it in resumed session, can it use different settings in resumed session?
   * does the test include SessionID based resumption, ticket based resumption (TLS 1.2) and PSK based resumption (TLS 1.3)?
