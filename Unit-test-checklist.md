@@ -25,4 +25,4 @@ When introducing new features, they need to be testable and tested. Consult the 
    * for inputs that take lists of values, check if the system behaves correctly with ordered and unordered lists
 1. all tests for a given class are kept in a single test class
 1. tests avoid code duplication
-1. tests that document broken behaviour are marked with an [`@expectedFailure`](https://docs.python.org/3/library/unittest.html#unittest.expectedFailure) decorator
+1. tests that document broken behaviour are marked with an [`@expectedFailure`](https://docs.python.org/3/library/unittest.html#unittest.expectedFailure) decorator, **not** commented out or removed
