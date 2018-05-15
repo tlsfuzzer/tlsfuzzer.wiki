@@ -11,6 +11,7 @@
       * strict length checking
    2. TLS layers
       * record layer https://tools.ietf.org/html/rfc5246#section-6.2
+        * encrypted in TLS 1.3 https://tools.ietf.org/html/draft-ietf-tls-tls13-28#page-83
       * handshake protocol https://tools.ietf.org/html/rfc5246#section-7.4
       * alert protocol https://tools.ietf.org/html/rfc5246#section-7.2
       * change cipher spec protocol https://tools.ietf.org/html/rfc5246#section-7.1
