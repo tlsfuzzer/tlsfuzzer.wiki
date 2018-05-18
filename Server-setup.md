@@ -1,0 +1,169 @@
+In the [README.md](https://github.com/tomato42/tlsfuzzer/blob/master/README.md) there is a description how to run the different servers when they are already installed in the system.
+This doesn't work in case of testing new features like TLS 1.3.
+
+This document will explain how to compile and configure different servers using current development versions of packages.
+
+TODO: figure out what dependencies do the different projects require
+
+# Table of Contents
+1. [Keys and Certificates](#keys-and-certificates)
+1. [OpenSSL](#openssl)
+1. [GnuTLS](#gnutls)
+1. [NSS](#nss)
+1. [tlslite-ng](#tlslite-ng)
+
+# Keys and Certificates
+The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
+
+1. Generate the server certificate:
+   ```
+   openssl req -x509 -newkey rsa -keyout /tmp/localhost.key -out /tmp/localhost.crt -subj \
+   /CN=localhost -nodes -batch
+   ```
+1. Prepare the database for NSS server:
+   ```
+   mkdir /tmp/nssdb
+   certutil -N -d sql:/tmp/nssdb --empty-password
+   openssl pkcs12 -export -passout pass: -out /tmp/localhost.p12 -inkey /tmp/localhost.key \
+   -in /tmp/localhost.crt -name localhost
+   pk12util -i /tmp/localhost.p12 -d sql:/tmp/nssdb -W ''
+   ```
+
+# OpenSSL
+
+1. Download the code:
+   ```
+   git clone https://github.com/openssl/openssl.git
+   ```
+1. Configure it so that it is easy to run (statically built)
+   ```
+   cd openssl
+   ./config no-shared
+   ```
+1. Compile
+   ```
+   make -j4
+   ```
+
+## Start OpenSSL server
+```
+apps/openssl s_server -www -key /tmp/localhost.key -cert /tmp/localhost.crt
+```
+
+## Updating
+
+To update the repository, after the `master` branch moved, execute the following command in the `openssl` directory:
+```
+git pull origin master
+```
+
+Then you can compile it again, as in the steps above:
+```
+./config no-shared
+make -j4
+```
+
+## GnuTLS
+
+1. Download the code:
+   ```
+   git clone git@gitlab.com:gnutls/gnutls.git
+   ```
+1. Configure so that it is easy to run:
+   ```
+   cd gnutls
+   make autoreconf
+   ./configure --disable-doc
+   ```
+1. Compile:
+   ```
+   make -j4
+   ```
+
+## Start GnuTLS server
+To start the GnuTLS server, use the following commands:
+```
+cd doc/credentials
+./gnutls-http-serv --priority NORMAL:-VERS-ALL:+VERS-TLS1.3:+VERS-TLS1.2 -p 4433 -a -d 6
+```
+
+## Updating
+
+Similarly to OpenSSL, local code can be updated by running the following commands:
+```
+git pull origin master
+```
+Then to recompile use the following commands:
+```
+./configure --disable-doc
+make -j4
+```
+# NSS
+NSS is the Mozilla TLS implementation used by Firefox.
+
+1. Download the code:
+   ```
+   mkdir nss-devel
+   hg clone https://hg.mozilla.org/projects/nspr
+   hg clone https://hg.mozilla.org/projects/nss
+   ```
+   (Because nss compilation creates a directory on the same level as nss and nspr directories live, I suggest to keep it contained inside the `nss-devel` dir)
+1. Compile:
+   ```
+   cd nss
+   USE_64=1 make nss_build_all
+   ```
+
+## Run NSS server
+To run the server you need to find the directory containing the newest compile:
+
+```
+cd ..
+NSS_DIR="$(pwd)/dist/$(cat dist/latest)"
+```
+
+**Note:** that this needs to be done every time the optimisation options of the compile, the compiler, or the system's kernel changes.
+
+Start the server:
+```
+LD_LIBRARY_PATH="$NSS_DIR/lib" "$NSS_DIR/bin/selfserv" -d sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n localhost
+```
+
+## Updating
+The process to update the NSS repository is a bit different as it lives in two different directories and uses mercurial instead of git:
+```
+cd nspr
+hg pull
+hg up tip
+cd ../nss
+hg pull
+hg up tip
+cd ..
+```
+
+Recompilation is as easy as for other projects though:
+```
+cd nss
+USE_64=1 make nss_build_all
+cd ../
+NSS_DIR="$(pwd)/dist/$(cat dist/latest)"
+```
+
+# tlslite-ng
+
+1. Download:
+   ```
+   git clone https://github.com/tomato42/tlslite-ng.git
+   ```
+
+## Running the tlslite-ng server
+```
+cd tlslite-ng
+PYTHONPATH=. python scripts/tls.py server -c tests/serverX509Cert.pem -k tests/serverX509Key.pem localhost:4433
+```
+
+## Updating
+To update, only downloading new code is necessary:
+```
+git pull origin master
+```
