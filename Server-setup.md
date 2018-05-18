@@ -17,15 +17,15 @@ The servers require keys and certificates to function, following commands can be
 
 1. Generate the server certificate:
    ```
-   openssl req -x509 -newkey rsa -keyout /tmp/localhost.key -out /tmp/localhost.crt -subj \
-   /CN=localhost -nodes -batch
+   openssl req -x509 -newkey rsa -keyout /tmp/localhost.key -out \
+   /tmp/localhost.crt -subj /CN=localhost -nodes -batch
    ```
 1. Prepare the database for NSS server:
    ```
    mkdir /tmp/nssdb
    certutil -N -d sql:/tmp/nssdb --empty-password
-   openssl pkcs12 -export -passout pass: -out /tmp/localhost.p12 -inkey /tmp/localhost.key \
-   -in /tmp/localhost.crt -name localhost
+   openssl pkcs12 -export -passout pass: -out /tmp/localhost.p12 \
+   -inkey /tmp/localhost.key -in /tmp/localhost.crt -name localhost
    pk12util -i /tmp/localhost.p12 -d sql:/tmp/nssdb -W ''
    ```
 
@@ -47,7 +47,8 @@ The servers require keys and certificates to function, following commands can be
 
 ## Start OpenSSL server
 ```
-apps/openssl s_server -www -key /tmp/localhost.key -cert /tmp/localhost.crt
+apps/openssl s_server -www -key /tmp/localhost.key -cert \
+/tmp/localhost.crt
 ```
 
 ## Updating
@@ -84,7 +85,8 @@ make -j4
 To start the GnuTLS server, use the following commands:
 ```
 cd doc/credentials
-./gnutls-http-serv --priority NORMAL:-VERS-ALL:+VERS-TLS1.3:+VERS-TLS1.2 -p 4433 -a -d 6
+./gnutls-http-serv --priority NORMAL:-VERS-ALL:+VERS-TLS1.3:+VERS-TLS1.2 \
+-p 4433 -a -d 6
 ```
 
 ## Updating
@@ -126,7 +128,8 @@ NSS_DIR="$(pwd)/dist/$(cat dist/latest)"
 
 Start the server:
 ```
-LD_LIBRARY_PATH="$NSS_DIR/lib" "$NSS_DIR/bin/selfserv" -d sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n localhost
+LD_LIBRARY_PATH="$NSS_DIR/lib" "$NSS_DIR/bin/selfserv" -d \
+sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n localhost
 ```
 
 ## Updating
@@ -159,7 +162,8 @@ NSS_DIR="$(pwd)/dist/$(cat dist/latest)"
 ## Running the tlslite-ng server
 ```
 cd tlslite-ng
-PYTHONPATH=. python scripts/tls.py server -c tests/serverX509Cert.pem -k tests/serverX509Key.pem localhost:4433
+PYTHONPATH=. python scripts/tls.py server -c tests/serverX509Cert.pem \
+-k tests/serverX509Key.pem localhost:4433
 ```
 
 ## Updating
