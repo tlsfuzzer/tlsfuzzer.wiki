@@ -5,14 +5,14 @@ This document will explain how to compile and configure different servers using 
 
 TODO: figure out what dependencies do the different projects require
 
-# Table of Contents
+## Table of Contents
 1. [Keys and Certificates](#keys-and-certificates)
 1. [OpenSSL](#openssl)
 1. [GnuTLS](#gnutls)
 1. [NSS](#nss)
 1. [tlslite-ng](#tlslite-ng)
 
-# Keys and Certificates
+## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
 
 1. Generate the server certificate:
@@ -29,7 +29,7 @@ The servers require keys and certificates to function, following commands can be
    pk12util -i /tmp/localhost.p12 -d sql:/tmp/nssdb -W ''
    ```
 
-# OpenSSL
+## OpenSSL
 
 1. Download the code:
    ```
@@ -45,13 +45,13 @@ The servers require keys and certificates to function, following commands can be
    make -j4
    ```
 
-## Start OpenSSL server
+### Start OpenSSL server
 ```
 apps/openssl s_server -www -key /tmp/localhost.key -cert \
 /tmp/localhost.crt
 ```
 
-## Updating
+### Updating
 
 To update the repository, after the `master` branch moved, execute the following command in the `openssl` directory:
 ```
@@ -81,7 +81,7 @@ make -j4
    make -j4
    ```
 
-## Start GnuTLS server
+### Start GnuTLS server
 To start the GnuTLS server, use the following commands:
 ```
 cd doc/credentials
@@ -89,7 +89,7 @@ cd doc/credentials
 -p 4433 -a -d 6
 ```
 
-## Updating
+### Updating
 
 Similarly to OpenSSL, local code can be updated by running the following commands:
 ```
@@ -100,7 +100,8 @@ Then to recompile use the following commands:
 ./configure --disable-doc
 make -j4
 ```
-# NSS
+## NSS
+
 NSS is the Mozilla TLS implementation used by Firefox.
 
 1. Download the code:
@@ -116,7 +117,7 @@ NSS is the Mozilla TLS implementation used by Firefox.
    USE_64=1 make nss_build_all
    ```
 
-## Run NSS server
+### Run NSS server
 To run the server you need to find the directory containing the newest compile:
 
 ```
@@ -132,7 +133,7 @@ LD_LIBRARY_PATH="$NSS_DIR/lib" "$NSS_DIR/bin/selfserv" -d \
 sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n localhost
 ```
 
-## Updating
+### Updating
 The process to update the NSS repository is a bit different as it lives in two different directories and uses mercurial instead of git:
 ```
 cd nspr
@@ -152,21 +153,21 @@ cd ../
 NSS_DIR="$(pwd)/dist/$(cat dist/latest)"
 ```
 
-# tlslite-ng
+## tlslite-ng
 
 1. Download:
    ```
    git clone https://github.com/tomato42/tlslite-ng.git
    ```
 
-## Running the tlslite-ng server
+### Running the tlslite-ng server
 ```
 cd tlslite-ng
 PYTHONPATH=. python scripts/tls.py server -c tests/serverX509Cert.pem \
 -k tests/serverX509Key.pem localhost:4433
 ```
 
-## Updating
+### Updating
 To update, only downloading new code is necessary:
 ```
 git pull origin master
