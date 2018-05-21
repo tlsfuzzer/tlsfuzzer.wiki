@@ -5,6 +5,8 @@ This document will explain how to compile and configure different servers using 
 
 TODO: figure out what dependencies do the different projects require
 
+TODO: handling of older, supported, branches of OpenSSL and GnuTLS
+
 ## Table of Contents
 1. [Keys and Certificates](#keys-and-certificates)
 1. [OpenSSL](#openssl)
