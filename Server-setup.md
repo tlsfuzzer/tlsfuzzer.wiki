@@ -87,9 +87,10 @@ make -j4
 To start the GnuTLS server, use the following commands:
 ```
 cd doc/credentials
-./gnutls-http-serv --priority NORMAL:-VERS-ALL:+VERS-TLS1.3:+VERS-TLS1.2 \
+./gnutls-http-serv --priority NORMAL:-VERS-ALL:+VERS-TLS1.3:+VERS-TLS1.2:+DHE-PSK:+PSK \
 -p 4433 -a -d 6
 ```
+note: the configured PSKs are in the `psk-passwd.txt` file
 
 ### Updating
 
