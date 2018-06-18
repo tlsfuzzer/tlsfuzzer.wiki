@@ -24,3 +24,6 @@ Some of the bugs that were found or for which convenient reproducers were create
 * OpenSSL does not correctly parse or verify server_name extension [OpenSSL Bug #1771](https://github.com/openssl/openssl/issues/1771)
 * NSS does not comply with RFC 7919 MUST requirement with regards to mismatch between supported FFDHE groups [NSS Bug #1330618](https://bugzilla.mozilla.org/show_bug.cgi?id=1330618)
 * NSS does not handle malformed ALPN extensions correctly [NSS Bug #1330615](https://bugzilla.mozilla.org/show_bug.cgi?id=1330615)
+
+# TLS 1.3 issues
+* CCS sending in HRR handshake sent at wrong time [GnuTLS Bug #469](https://gitlab.com/gnutls/gnutls/issues/469)
