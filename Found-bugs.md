@@ -27,3 +27,4 @@ Some of the bugs that were found or for which convenient reproducers were create
 
 # TLS 1.3 issues
 * CCS sending in HRR handshake sent at wrong time [GnuTLS Bug #469](https://gitlab.com/gnutls/gnutls/issues/469)
+* server does not transition to application keys when it is mandated to [GnuTLS Bug #481](https://gitlab.com/gnutls/gnutls/issues/481)
