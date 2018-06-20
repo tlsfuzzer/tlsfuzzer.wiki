@@ -29,3 +29,5 @@
       * https://tools.ietf.org/html/rfc5246#page-36
    2. Regular TLS 1.3 handshake
       * https://tools.ietf.org/html/draft-ietf-tls-tls13-28#page-19
+3. Annotated TLS 1.3 specification
+   1. [TLS 1.3 draft 28](https://github.com/tomato42/tls13-spec/blob/notes/draft-ietf-tls-tls13.md)
