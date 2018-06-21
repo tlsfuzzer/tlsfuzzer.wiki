@@ -68,6 +68,14 @@ make -j4
 
 ## GnuTLS
 
+1. Install dependencies (command for Fedora RHEL, for other distributions see the helpful info in gnutls `README.md`)
+   ```
+   dnf -y install dash git autoconf libtool gettext-devel automake autogen \
+   nettle-devel p11-kit-devel autogen-libopts-devel libunistring-devel \
+   trousers-devel guile-devel libtasn1-devel libidn2-devel gawk gperf \
+   libtasn1-tools unbound-devel bison help2man gtk-doc texinfo texlive
+   ```
+   (`texlive` is probably an overkill)
 1. Download the code:
    ```
    git clone git@gitlab.com:gnutls/gnutls.git
