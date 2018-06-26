@@ -30,6 +30,19 @@ The servers require keys and certificates to function, following commands can be
    -inkey /tmp/localhost.key -in /tmp/localhost.crt -name localhost
    pk12util -i /tmp/localhost.p12 -d sql:/tmp/nssdb -W ''
    ```
+1. Generate certificate with RSA-PSS key (requires OpenSSL 1.1.1):
+   ```
+   openssl req -x509 -newkey rsa-pss -pkeyopt rsa_keygen_bits:2048 \
+   -keyout /tmp/localhost-pss.key -out /tmp/localhost-pss.crt \
+   -subj /CN=localhost -nodes -batch
+   ```
+1. Import to NSS database:
+   ```
+   openssl pkcs12 -export -passout pass: -out /tmp/localhost-pss.p12 \
+   -inkey /tmp/localhost-pss.key -in /tmp/localhost-pss.crt \
+   -name localhost
+   pk12util -i /tmp/localhost-pss.p12 -d sql:/tmp/nssdb -W ''
+   ```
 
 ## OpenSSL
 
