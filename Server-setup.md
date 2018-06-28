@@ -155,7 +155,7 @@ NSS_DIR="$(pwd)/dist/$(cat dist/latest)"
 Start the server:
 ```
 LD_LIBRARY_PATH="$NSS_DIR/lib" "$NSS_DIR/bin/selfserv" -d \
-sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n localhost
+sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n localhost -u
 ```
 
 ### Updating
