@@ -180,6 +180,8 @@ NSS_DIR="$(pwd)/dist/$(cat dist/latest)"
 
 ## tlslite-ng
 
+Note, it depends on python ecdsa module, see its README.md file for details.
+
 1. Download:
    ```
    git clone https://github.com/tomato42/tlslite-ng.git
