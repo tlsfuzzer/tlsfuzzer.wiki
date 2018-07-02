@@ -30,3 +30,4 @@ Some of the bugs that were found or for which convenient reproducers were create
 # TLS 1.3 issues
 * CCS sending in HRR handshake sent at wrong time [GnuTLS Bug #469](https://gitlab.com/gnutls/gnutls/issues/469)
 * server sends Alerts encrypted with handshake keys after it sent Finished message [GnuTLS Bug #481](https://gitlab.com/gnutls/gnutls/issues/481)
+* incorrect handling of malformed Finished messages [NSS Bug #1472747](https://bugzilla.mozilla.org/show_bug.cgi?id=1472747), [OpenSSL Bug #6631](https://github.com/openssl/openssl/issues/6631)
