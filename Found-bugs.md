@@ -33,4 +33,3 @@ Some of the bugs that were found or for which convenient reproducers were create
 * incorrect handling of malformed Finished messages [NSS Bug #1472747](https://bugzilla.mozilla.org/show_bug.cgi?id=1472747), [OpenSSL Bug #6631](https://github.com/openssl/openssl/issues/6631)
 * 0-RTT Client Hello intolerance [OpenSSL Bug #6647](https://github.com/openssl/openssl/issues/6647), [NSS Bug #1471967](https://bugzilla.mozilla.org/show_bug.cgi?id=1471967), [GnuTLS Bug #512](https://gitlab.com/gnutls/gnutls/issues/512)
 * accepting early data after 2nd Client Hello in 0-RTT [OpenSSL bug #6734](https://github.com/openssl/openssl/issues/6734)
-* incorrect handling of 0-RTT data in case session failed to negotiate TLS 1.3 [OpenSSL bug #6735](https://github.com/openssl/openssl/issues/6735)
