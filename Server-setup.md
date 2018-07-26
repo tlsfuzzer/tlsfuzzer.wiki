@@ -96,12 +96,12 @@ make -j4
 1. Configure so that it is easy to run:
    ```
    cd gnutls
-   make autoreconf
+   ./bootstrap
    ./configure --disable-doc
    ```
 1. Compile:
    ```
-   make -j4
+   make -j$(nproc)
    ```
 
 ### Start GnuTLS server
