@@ -123,7 +123,7 @@ git pull origin master
 Then to recompile use the following commands:
 ```
 ./configure --disable-doc
-make -j4
+make -j$(nproc)
 ```
 ## NSS
 
