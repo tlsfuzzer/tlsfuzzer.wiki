@@ -40,7 +40,7 @@ The servers require keys and certificates to function, following commands can be
    ```
    openssl pkcs12 -export -passout pass: -out /tmp/localhost-pss.p12 \
    -inkey /tmp/localhost-pss.key -in /tmp/localhost-pss.crt \
-   -name localhost
+   -name localhost-pss
    pk12util -i /tmp/localhost-pss.p12 -d sql:/tmp/nssdb -W ''
    ```
 
