@@ -27,6 +27,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * NSS does not comply with RFC 7919 MUST requirement with regards to mismatch between supported FFDHE groups [NSS Bug #1330618](https://bugzilla.mozilla.org/show_bug.cgi?id=1330618)
 * NSS does not handle malformed ALPN extensions correctly [NSS Bug #1330615](https://bugzilla.mozilla.org/show_bug.cgi?id=1330615)
 * GnuTLS does not handle only unrecognised groups in supported_groups extension [GnuTLS bug #537](https://gitlab.com/gnutls/gnutls/issues/537)
+* NSS does not handle long lists in signature_algorithms correctly [NSS bug#1481873](https://bugzilla.mozilla.org/show_bug.cgi?id=1481873)
 
 # TLS 1.3 issues
 * CCS sending in HRR handshake sent at wrong time [GnuTLS Bug #469](https://gitlab.com/gnutls/gnutls/issues/469)
@@ -34,3 +35,4 @@ Some of the bugs that were found or for which convenient reproducers were create
 * incorrect handling of malformed Finished messages [NSS Bug #1472747](https://bugzilla.mozilla.org/show_bug.cgi?id=1472747), [OpenSSL Bug #6631](https://github.com/openssl/openssl/issues/6631)
 * 0-RTT Client Hello intolerance [OpenSSL Bug #6647](https://github.com/openssl/openssl/issues/6647), [NSS Bug #1471967](https://bugzilla.mozilla.org/show_bug.cgi?id=1471967), [GnuTLS Bug #512](https://gitlab.com/gnutls/gnutls/issues/512)
 * accepting early data after 2nd Client Hello in 0-RTT [OpenSSL bug #6734](https://github.com/openssl/openssl/issues/6734)
+* NSS does not abort connection when the signature_algorithms extension has rsa-pss schemes missing [NSS bug #1482386](https://bugzilla.mozilla.org/show_bug.cgi?id=1482386)
