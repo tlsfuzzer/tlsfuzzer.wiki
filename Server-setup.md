@@ -173,6 +173,7 @@ cd ..
 Recompilation is as easy as for other projects though:
 ```
 cd nss
+USE_64=1 make nss_clean_all
 USE_64=1 make nss_build_all
 cd ../
 NSS_DIR="$(pwd)/dist/$(cat dist/latest)"
