@@ -163,10 +163,10 @@ The process to update the NSS repository is a bit different as it lives in two d
 ```
 cd nspr
 hg pull
-hg up tip
+hg up default
 cd ../nss
 hg pull
-hg up tip
+hg up default
 cd ..
 ```
 
