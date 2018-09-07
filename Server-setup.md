@@ -8,11 +8,22 @@ TODO: figure out what dependencies do the different projects require
 TODO: handling of older, supported, branches of OpenSSL and GnuTLS
 
 ## Table of Contents
+1. [Complete testing](#complete-testing)
 1. [Keys and Certificates](#keys-and-certificates)
 1. [OpenSSL](#openssl)
 1. [GnuTLS](#gnutls)
 1. [NSS](#nss)
 1. [tlslite-ng](#tlslite-ng)
+
+## Complete testing
+The configurations listed below set up the servers with just one or two certificates and fairly simple configurations. From experience, working with different versions of those implementations, to provide complete coverage of the implementations, the following settings have impact on server behaviour (e.g. there were bugs which manifested themselves with use of SNI virtual host, but not against a 'default' host):
+
+1. one vs many certificates set up (especially relevant for certificates with rsaEncryption vs rsassa-pss Subject Public Key Info)
+1. no SNI configured vs SNI configured
+1. testing of a default host vs SNI host of a SNI-enabled server
+1. different security levels (e.g. OpenSSL with cipherstring `@SECLEVEL=3` vs `@SECLEVEL=0` or GnuTLS `NORMAL` vs `HIGH`)
+1. no client certificates, requesting client certificates, mandating client certificates
+1. ALPN (NPN) vs no ALPN configured
 
 ## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
