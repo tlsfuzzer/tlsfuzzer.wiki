@@ -24,6 +24,8 @@ The configurations listed below set up the servers with just one or two certific
 1. different security levels (e.g. OpenSSL with cipherstring `@SECLEVEL=3` vs `@SECLEVEL=0` or GnuTLS `NORMAL` vs `HIGH`)
 1. no client certificates, requesting client certificates, mandating client certificates
 1. ALPN (NPN) vs no ALPN configured
+1. session tickets enabled vs disabled (session ID behaviour in TLS 1.2)
+1. support for TLS 1.3 0-RTT enabled vs disabled (e.g. even with 0-RTT disabled, the server needs to still be able to process 0-RTT Client Hello)
 
 ## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
