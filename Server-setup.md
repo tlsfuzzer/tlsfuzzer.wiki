@@ -26,6 +26,7 @@ The configurations listed below set up the servers with just one or two certific
 1. ALPN (NPN) vs no ALPN configured
 1. session tickets enabled vs disabled (session ID behaviour in TLS 1.2)
 1. support for TLS 1.3 0-RTT enabled vs disabled (e.g. even with 0-RTT disabled, the server needs to still be able to process 0-RTT Client Hello)
+1. supported versions enabled (e.g. when server that implements TLS 1.2 but enables TLS 1.1 as the highest one receives FALLBACK_SCSV in TLS 1.1 ClientHello, it MUST NOT abort the connection)
 
 ## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
