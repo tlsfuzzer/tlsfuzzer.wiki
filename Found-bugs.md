@@ -28,6 +28,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * NSS does not handle malformed ALPN extensions correctly [NSS Bug #1330615](https://bugzilla.mozilla.org/show_bug.cgi?id=1330615)
 * GnuTLS does not handle only unrecognised groups in supported_groups extension [GnuTLS bug #537](https://gitlab.com/gnutls/gnutls/issues/537)
 * NSS does not handle long lists in signature_algorithms correctly [NSS bug#1481873](https://bugzilla.mozilla.org/show_bug.cgi?id=1481873)
+* GnuTLS does not handle long lists in signature_algorithms correctly [GnuTLS bug #555](https://gitlab.com/gnutls/gnutls/issues/555)
 
 # TLS 1.3 issues
 * CCS sending in HRR handshake sent at wrong time [GnuTLS Bug #469](https://gitlab.com/gnutls/gnutls/issues/469)
