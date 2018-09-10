@@ -37,3 +37,4 @@ Some of the bugs that were found or for which convenient reproducers were create
 * 0-RTT Client Hello intolerance [OpenSSL Bug #6647](https://github.com/openssl/openssl/issues/6647), [NSS Bug #1471967](https://bugzilla.mozilla.org/show_bug.cgi?id=1471967), [GnuTLS Bug #512](https://gitlab.com/gnutls/gnutls/issues/512)
 * accepting early data after 2nd Client Hello in 0-RTT [OpenSSL bug #6734](https://github.com/openssl/openssl/issues/6734)
 * NSS does not abort connection when the signature_algorithms extension has rsa-pss schemes missing [NSS bug #1482386](https://bugzilla.mozilla.org/show_bug.cgi?id=1482386)
+* NSS does not correctly handle `legacy_version` field in ClientHello messages [NSS bug #1490006](https://bugzilla.mozilla.org/show_bug.cgi?id=1490006)
