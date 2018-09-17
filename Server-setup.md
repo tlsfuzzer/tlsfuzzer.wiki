@@ -21,7 +21,7 @@ The configurations listed below set up the servers with just one or two certific
 1. one vs many certificates set up (especially relevant for certificates with rsaEncryption vs rsassa-pss Subject Public Key Info)
 1. no SNI configured vs SNI configured
 1. testing of a default host vs SNI host of a SNI-enabled server
-1. different security levels (e.g. OpenSSL with cipherstring `@SECLEVEL=3` vs `@SECLEVEL=0` or GnuTLS `NORMAL` vs `HIGH`)
+1. different security levels (e.g. OpenSSL with cipherstring `@SECLEVEL=3` vs `@SECLEVEL=0` or GnuTLS `NORMAL` vs `SECURE256:%PROFILE_HIGH`)
 1. no client certificates, requesting client certificates, mandating client certificates
 1. ALPN (NPN) vs no ALPN configured
 1. session tickets enabled vs disabled (session ID behaviour in TLS 1.2)
