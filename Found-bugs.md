@@ -3,6 +3,9 @@ Some of the bugs that were found or for which convenient reproducers were create
 # Security issues
 * Small subgroup attacks on NSS: [CVE-2016-8635](https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2016-8635)
 
+# Session resumption issues
+* GnuTLS ignores advertised ciphers in ClientHello that resumes a session [GnuTLS bug #657](https://gitlab.com/gnutls/gnutls/issues/657)
+
 # Interoperability issues
 * Selecting x25519 by default for ECDHE in case client does not include supported_groups extension: [OpenSSL Bug #2219](https://github.com/openssl/openssl/issues/2219), [NSS Bug #1330612](https://bugzilla.mozilla.org/show_bug.cgi?id=1330612)
 
