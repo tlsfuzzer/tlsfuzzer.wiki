@@ -5,6 +5,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 
 # Session resumption issues
 * GnuTLS ignores advertised ciphers in ClientHello that resumes a session [GnuTLS bug #657](https://gitlab.com/gnutls/gnutls/issues/657)
+* NSS does not properly abort when the ClientHello resumes a mismatched session [NSS bug #1515385](https://bugzilla.mozilla.org/show_bug.cgi?id=1515385)
 
 # Interoperability issues
 * Selecting x25519 by default for ECDHE in case client does not include supported_groups extension: [OpenSSL Bug #2219](https://github.com/openssl/openssl/issues/2219), [NSS Bug #1330612](https://bugzilla.mozilla.org/show_bug.cgi?id=1330612)
