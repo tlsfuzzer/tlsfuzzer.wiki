@@ -16,7 +16,7 @@ TODO: handling of older, supported, branches of OpenSSL and GnuTLS
 1. [tlslite-ng](#tlslite-ng)
 
 ## Complete testing
-The configurations listed below set up the servers with just one or two certificates and fairly simple configurations. From experience, working with different versions of those implementations, to provide complete coverage of the implementations, the following settings have impact on server behaviour (e.g. there were bugs which manifested themselves with use of SNI virtual host, but not against a 'default' host):
+The configurations listed below set up the servers with just one or two certificates and fairly simple configurations. From experience, working with different versions of those implementations, to provide complete coverage of the implementations, the following settings are known to have impact on server behaviour (e.g. there were bugs which manifested themselves with use of SNI virtual host, but not against a 'default' host):
 
 1. one vs many certificates set up (especially relevant for certificates with rsaEncryption vs rsassa-pss Subject Public Key Info)
 1. no SNI configured vs SNI configured
@@ -27,6 +27,7 @@ The configurations listed below set up the servers with just one or two certific
 1. session tickets enabled vs disabled (session ID behaviour in TLS 1.2)
 1. support for TLS 1.3 0-RTT enabled vs disabled (e.g. even with 0-RTT disabled, the server needs to still be able to process 0-RTT Client Hello)
 1. supported versions enabled (e.g. when server that implements TLS 1.2 but enables TLS 1.1 as the highest one receives FALLBACK_SCSV in TLS 1.1 ClientHello, it MUST NOT abort the connection)
+1. changes to configuration before session is established and resumed (e.g. resuming a session with a cipher that is now disabled)
 
 ## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
