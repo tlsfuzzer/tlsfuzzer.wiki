@@ -32,31 +32,38 @@ The configurations listed below set up the servers with just one or two certific
 ## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
 
-1. Generate the server certificate:
+1. Download and import bash library:
    ```
-   openssl req -x509 -newkey rsa -keyout /tmp/localhost.key -out \
-   /tmp/localhost.crt -subj /CN=localhost -nodes -batch
+   pushd /tmp
+   wget https://raw.githubusercontent.com/redhat-qe-security/certgen/master/certgen/lib.sh
+   source lib.sh
    ```
-1. Prepare the database for NSS server:
+1. Generate keys:
+   ```
+   x509KeyGen ca
+   x509KeyGen server
+   x509KeyGen client
+   ```
+1. Sign certificates:
+   ```
+   x509SelfSign ca
+   x509CertSign --CA ca server
+   x509CertSign --CA ca -t webclient client
+   ```
+1. Export key and certificate to PKCS#12 files:
+   ```
+   x509Key --pkcs12 --with-cert server
+   ```
+1. Generate NSS database and import keys and certificates to it
    ```
    mkdir /tmp/nssdb
    certutil -N -d sql:/tmp/nssdb --empty-password
-   openssl pkcs12 -export -passout pass: -out /tmp/localhost.p12 \
-   -inkey /tmp/localhost.key -in /tmp/localhost.crt -name localhost
-   pk12util -i /tmp/localhost.p12 -d sql:/tmp/nssdb -W ''
+   certutil -A -d sql:/tmp/nssdb -n ca -i /tmp/ca/cert.pem -t 'cTC,cTC,' -a
+   pk12util -i /tmp/server/bundle.p12 -d sql:/tmp/nssdb -W ''
    ```
-1. Generate certificate with RSA-PSS key (requires OpenSSL 1.1.1):
+1. Return to previous directory
    ```
-   openssl req -x509 -newkey rsa-pss -pkeyopt rsa_keygen_bits:2048 \
-   -keyout /tmp/localhost-pss.key -out /tmp/localhost-pss.crt \
-   -subj /CN=localhost -nodes -batch
-   ```
-1. Import to NSS database:
-   ```
-   openssl pkcs12 -export -passout pass: -out /tmp/localhost-pss.p12 \
-   -inkey /tmp/localhost-pss.key -in /tmp/localhost-pss.crt \
-   -name localhost-pss
-   pk12util -i /tmp/localhost-pss.p12 -d sql:/tmp/nssdb -W ''
+   popd
    ```
 
 ## OpenSSL
@@ -76,9 +83,17 @@ The servers require keys and certificates to function, following commands can be
    ```
 
 ### Start OpenSSL server
+
+#### Regular configuration
 ```
-apps/openssl s_server -www -key /tmp/localhost.key -cert \
-/tmp/localhost.crt
+apps/openssl s_server -www -key /tmp/server/key.pem -cert \
+/tmp/server/cert.pem
+```
+
+#### With client certificates
+```
+apps/openssl s_server -www -key /tmp/server/key.pem -cert \
+/tmp/server/cert.pem -verify 1 -CAfile /tmp/ca/cert.pem
 ```
 
 ### Updating
@@ -170,7 +185,13 @@ NSS_DIR="$(pwd)/dist/$(cat dist/latest)"
 Start the server:
 ```
 LD_LIBRARY_PATH="$NSS_DIR/lib" "$NSS_DIR/bin/selfserv" -d \
-sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n localhost -u
+sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n server -u
+```
+
+Or one that asks for client certificates:
+```
+LD_LIBRARY_PATH="$NSS_DIR/lib" "$NSS_DIR/bin/selfserv" -d \
+sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n server -u -r
 ```
 
 ### Updating
@@ -208,6 +229,12 @@ Note, it depends on python ecdsa module, see its README.md file for details.
 cd tlslite-ng
 PYTHONPATH=. python scripts/tls.py server -c tests/serverX509Cert.pem \
 -k tests/serverX509Key.pem localhost:4433
+```
+
+Or one that asks for client certificates:
+```
+PYTHONPATH=. python scripts/tls.py server -c tests/serverX509Cert.pem \
+-k tests/serverX509Key.pem --reqcert localhost:4433
 ```
 
 ### Updating
