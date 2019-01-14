@@ -7,6 +7,7 @@ This is a list of things that is good to keep in mind when creating a script.
 * **renegotiation** - check how feature interacts with renegotiation, does it too need to be advertised in the renegotiated session, can it use different settings in it, can it be omitted? (only for TLS 1.2 and earlier)
 * **resumption** - check how feature interacts with session resumption, does it need to be advertised in the resumed client hello, does the server need to advertise it in resumed session, can it use different settings in resumed session?
   * does the test include SessionID based resumption, ticket based resumption (TLS 1.2) and PSK based resumption (TLS 1.3)?
+* **client certificates** - is the feature related to handling certificates, does the client need to send it too when the server asked for the extension in CertificateRequest (TLS 1.3)
 * **undefined codepoints** - can it be used with undefined code points (see for example at signature_algorithms extension), are they ignored by server, what happens if the connection has only undefined (essentially unknown to server) points; use the undefined code points _first_ then place well known – after all if new types are added, they should be more secure than the old types...
 * **disabled codepoints** - are the disabled codepoints not causing issues when they are advertised together with the good codepoints (e.g. MD5 hashes in signature_algorithms)
 * **duplicated codepoints** - are duplicated entries (items with the same values) allowed for the field, if not, are they rejected? What happens if we send a lot of duplicated, known, but unsupported (or disabled) entries before sending something that the server likes? (check if server does not abort parsing after filling a short list of known values)
@@ -19,5 +20,6 @@ This is a list of things that is good to keep in mind when creating a script.
 * **impossible lengths** - for lists of same sized items, some sizes are impossible, like odd lengths for CH cipher list or `signature_algorithms` list of schemes, check if this kind of values are rejected (including one-byte payload)
 * **HRR interation** - if the extension is sent in ClientHello and affects TLS 1.3 sessions, verify that a modified version of it in 2nd ClientHello is detected (and likely rejected) and the same checks are being performed on it
 * **TLS 1.3 padding** - if the extension is related to handling records, how does it interact with TLS 1.3 record layer padding? do the limits apply to padding or not?
+* **0-RTT** - does it impact handling of early_data messages?
 * **documentation** - does the script describe (in _printed_ messages) what is the general purpose of the script?
 * **version** - does the script report the version of the performed tests? (this should be a monotonic value increased with every change to the test scenarios)
