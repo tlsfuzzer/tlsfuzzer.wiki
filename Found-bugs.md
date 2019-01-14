@@ -50,4 +50,4 @@ Some of the bugs that were found or for which convenient reproducers were create
 Search upstream bug trackers for mentions of tlsfuzzer:
 * [gnutls](https://gitlab.com/gnutls/gnutls/issues?scope=all&utf8=%E2%9C%93&state=all&search=tlsfuzzer)
 * [openssl](https://github.com/openssl/openssl/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3A%28open%7Cclosed%29+tlsfuzzer)
-* [nss](https://bugzilla.mozilla.org/buglist.cgi?f1=longdesc&o1=substring&resolution=---&query_format=advanced&v1=tlsfuzzer&component=Libraries&product=NSS)
+* [nss](https://bugzilla.mozilla.org/buglist.cgi?o1=substring&v1=tlsfuzzer&f1=longdesc&resolution=---&resolution=FIXED&resolution=INVALID&resolution=WONTFIX&resolution=INACTIVE&resolution=DUPLICATE&resolution=WORKSFORME&resolution=INCOMPLETE&resolution=SUPPORT&resolution=EXPIRED&resolution=MOVED&query_format=advanced&bug_status=UNCONFIRMED&bug_status=NEW&bug_status=ASSIGNED&bug_status=REOPENED&bug_status=RESOLVED&bug_status=VERIFIED&bug_status=CLOSED&component=Libraries&product=NSS)
