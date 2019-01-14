@@ -37,7 +37,6 @@ Some of the bugs that were found or for which convenient reproducers were create
 * OpenSSL incorrectly handles unassigned (custom) extensions [OpenSSL Bug #7747](https://github.com/openssl/openssl/issues/7747)
 
 # TLS 1.3 issues
-* Tests opened in [gnutls](https://gitlab.com/gnutls/gnutls/issues?scope=all&utf8=%E2%9C%93&state=all&search=tlsfuzzer), [openssl](https://github.com/openssl/openssl/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3A%28open%7Cclosed%29+tlsfuzzer),[nss](https://bugzilla.mozilla.org/buglist.cgi?f1=longdesc&o1=substring&resolution=---&query_format=advanced&v1=tlsfuzzer&component=Libraries&product=NSS)
 * CCS sending in HRR handshake sent at wrong time [GnuTLS Bug #469](https://gitlab.com/gnutls/gnutls/issues/469)
 * server sends Alerts encrypted with handshake keys after it sent Finished message [GnuTLS Bug #481](https://gitlab.com/gnutls/gnutls/issues/481)
 * incorrect handling of malformed Finished messages [NSS Bug #1472747](https://bugzilla.mozilla.org/show_bug.cgi?id=1472747), [OpenSSL Bug #6631](https://github.com/openssl/openssl/issues/6631)
@@ -46,3 +45,9 @@ Some of the bugs that were found or for which convenient reproducers were create
 * NSS does not abort connection when the signature_algorithms extension has rsa-pss schemes missing [NSS bug #1482386](https://bugzilla.mozilla.org/show_bug.cgi?id=1482386)
 * NSS does not correctly handle `legacy_version` field in ClientHello messages [NSS bug #1490006](https://bugzilla.mozilla.org/show_bug.cgi?id=1490006)
 * NSS does not set the downgrade sentinel value in ServerHello random when negotiating TLS 1.1 or earlier [NSS bug #1513586](https://bugzilla.mozilla.org/show_bug.cgi?id=1513586)
+
+# Generic searches
+Search upstream bug trackers for mentions of tlsfuzzer:
+* [gnutls](https://gitlab.com/gnutls/gnutls/issues?scope=all&utf8=%E2%9C%93&state=all&search=tlsfuzzer)
+* [openssl](https://github.com/openssl/openssl/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3A%28open%7Cclosed%29+tlsfuzzer)
+* [nss](https://bugzilla.mozilla.org/buglist.cgi?f1=longdesc&o1=substring&resolution=---&query_format=advanced&v1=tlsfuzzer&component=Libraries&product=NSS)
