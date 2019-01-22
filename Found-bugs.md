@@ -35,6 +35,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * NSS does not handle long lists in signature_algorithms correctly [NSS bug#1481873](https://bugzilla.mozilla.org/show_bug.cgi?id=1481873)
 * GnuTLS does not handle long lists in signature_algorithms correctly [GnuTLS bug #555](https://gitlab.com/gnutls/gnutls/issues/555)
 * OpenSSL incorrectly handles unassigned (custom) extensions [OpenSSL Bug #7747](https://github.com/openssl/openssl/issues/7747)
+* NSS and GnuTLS handle record_size_limit extension incorrectly [Mozilla Bug 1520459](https://bugzilla.mozilla.org/show_bug.cgi?id=1520459) and [GnuTLS#676](https://gitlab.com/gnutls/gnutls/issues/676)
 
 # TLS 1.3 issues
 * CCS sending in HRR handshake sent at wrong time [GnuTLS Bug #469](https://gitlab.com/gnutls/gnutls/issues/469)
