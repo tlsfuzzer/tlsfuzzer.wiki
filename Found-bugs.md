@@ -46,6 +46,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * NSS does not abort connection when the signature_algorithms extension has rsa-pss schemes missing [NSS bug #1482386](https://bugzilla.mozilla.org/show_bug.cgi?id=1482386)
 * NSS does not correctly handle `legacy_version` field in ClientHello messages [NSS bug #1490006](https://bugzilla.mozilla.org/show_bug.cgi?id=1490006)
 * NSS does not set the downgrade sentinel value in ServerHello random when negotiating TLS 1.1 or earlier [NSS bug #1513586](https://bugzilla.mozilla.org/show_bug.cgi?id=1513586)
+* GnuTLS servers respond with an incorrect error value when a client tries to send a CertificateVerify message signed with RSA PKCS1 signatures (which must be refused by spec) [GNuTLS issue #682](https://gitlab.com/gnutls/gnutls/issues/682)
 
 # Generic searches
 Search upstream bug trackers for mentions of tlsfuzzer:
