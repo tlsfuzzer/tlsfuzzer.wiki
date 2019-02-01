@@ -19,6 +19,7 @@ This is a list of things that is good to keep in mind when creating a script.
 * **padded/truncated data** - for fields like signatures or finished values, the data needs to be of very specific size, check if it is padded or truncated (either left or right, both for padding and truncation, and completely omitted, length included), it is rejected
 * **impossible lengths** - for lists of same sized items, some sizes are impossible, like odd lengths for CH cipher list or `signature_algorithms` list of schemes, check if this kind of values are rejected (including one-byte payload)
 * **HRR interation** - if the extension is sent in ClientHello and affects TLS 1.3 sessions, verify that a modified version of it in 2nd ClientHello is detected (and likely rejected) and the same checks are being performed on it
+   * also check if adding it in 2nd CH or dropping it in 2nd CH is detected
 * **TLS 1.3 padding** - if the extension is related to handling records, how does it interact with TLS 1.3 record layer padding? do the limits apply to padding or not?
 * **0-RTT** - does it impact handling of early_data messages?
 * **documentation** - does the script describe (in _printed_ messages) what is the general purpose of the script?
