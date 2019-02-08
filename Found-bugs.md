@@ -48,6 +48,9 @@ Some of the bugs that were found or for which convenient reproducers were create
 * NSS does not set the downgrade sentinel value in ServerHello random when negotiating TLS 1.1 or earlier [NSS bug #1513586](https://bugzilla.mozilla.org/show_bug.cgi?id=1513586)
 * GnuTLS servers respond with an incorrect error value when a client tries to send a CertificateVerify message signed with RSA PKCS1 signatures (which must be refused by spec) [GNuTLS issue #682](https://gitlab.com/gnutls/gnutls/issues/682)
 
+# Protocol handling issues
+* OpenSSL can't handle record-layer split GET requests [OpenSSL bug #8188](https://github.com/openssl/openssl/issues/8188)
+
 # Generic searches
 Search upstream bug trackers for mentions of tlsfuzzer:
 * [gnutls](https://gitlab.com/gnutls/gnutls/issues?scope=all&utf8=%E2%9C%93&state=all&search=tlsfuzzer)
