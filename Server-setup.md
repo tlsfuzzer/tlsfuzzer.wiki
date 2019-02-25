@@ -29,6 +29,7 @@ The configurations listed below set up the servers with just one or two certific
 1. supported versions enabled (e.g. when server that implements TLS 1.2 but enables TLS 1.1 as the highest one receives FALLBACK_SCSV in TLS 1.1 ClientHello, it MUST NOT abort the connection)
 1. changes to configuration before session is established and resumed (e.g. resuming a session with a cipher that is now disabled)
 1. integrated with different applications (as callbacks may cause the behaviour to be very different than vanilla library)
+1. Large client and/or server certificates (e.g. https://10000-sans.badssl.com/ )
 
 ## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
