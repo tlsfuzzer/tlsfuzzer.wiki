@@ -14,7 +14,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * handling multiplexed Application Data and Hanshake messages during renegotiation: [OpenSSL Bug #3712](https://rt.openssl.org/Ticket/Display.html?id=3712&user=guest&pass=guest), [GnuTLS Bug #39](https://gitlab.com/gnutls/gnutls/issues/39), [Mozilla Bug #1208474](https://bugzilla.mozilla.org/show_bug.cgi?id=1208474)
 
 # Message parser issues
-* handling big Client Hello messages [OpenSSL Bug #4063](https://rt.openssl.org/Ticket/Display.html?id=4063&user=guest&pass=guest)
+* handling big Client Hello messages [OpenSSL Bug #4063](https://rt.openssl.org/Ticket/Display.html?id=4063&user=guest&pass=guest), [OpenSSL Bug#8293](https://github.com/openssl/openssl/issues/8293), [Mozilla Bug #1530753](https://bugzilla.mozilla.org/show_bug.cgi?id=1530753)
 * handling malformed Client Hello (extensions.length, message length) [OpenSSL Bug #4069](https://rt.openssl.org/Ticket/Display.html?id=4069&user=guest&pass=guest), [GnuTLS Bug #40](https://gitlab.com/gnutls/gnutls/issues/40)
 * handling malformed Client Hello (client_version) [GnuTLS Bug #42](https://gitlab.com/gnutls/gnutls/issues/42)
 * handling malformed Client Hello (session_id) [Mozilla Bug #1212915](https://bugzilla.mozilla.org/show_bug.cgi?id=1212915), [OpenSSL Bug #4080](https://rt.openssl.org/Ticket/Display.html?id=4080&user=guest&pass=guest)
