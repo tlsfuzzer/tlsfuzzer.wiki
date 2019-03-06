@@ -30,6 +30,7 @@ The configurations listed below set up the servers with just one or two certific
 1. changes to configuration before session is established and resumed (e.g. resuming a session with a cipher that is now disabled)
 1. integrated with different applications (as callbacks may cause the behaviour to be very different than vanilla library)
 1. Large client and/or server certificates (e.g. https://10000-sans.badssl.com/ )
+1. key stored on an HSM or smartcard (as card may not support all signature methods or hashes)
 
 ## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
