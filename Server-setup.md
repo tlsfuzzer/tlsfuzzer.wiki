@@ -7,6 +7,8 @@ TODO: figure out what dependencies do the different projects require
 
 TODO: handling of older, supported, branches of OpenSSL and GnuTLS
 
+TODO: building the servers with clang with asan and ubsan enabled
+
 ## Table of Contents
 1. [Complete testing](#complete-testing)
 1. [Keys and Certificates](#keys-and-certificates)
