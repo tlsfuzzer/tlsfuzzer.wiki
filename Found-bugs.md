@@ -45,7 +45,6 @@ Some of the bugs that were found or for which convenient reproducers were create
 * accepting early data after 2nd Client Hello in 0-RTT [OpenSSL bug #6734](https://github.com/openssl/openssl/issues/6734)
 * NSS does not abort connection when the signature_algorithms extension has rsa-pss schemes missing [NSS bug #1482386](https://bugzilla.mozilla.org/show_bug.cgi?id=1482386)
 * NSS does not correctly handle `legacy_version` field in ClientHello messages [NSS bug #1490006](https://bugzilla.mozilla.org/show_bug.cgi?id=1490006)
-* NSS does not set the downgrade sentinel value in ServerHello random when negotiating TLS 1.1 or earlier [NSS bug #1513586](https://bugzilla.mozilla.org/show_bug.cgi?id=1513586)
 * GnuTLS servers respond with an incorrect error value when a client tries to send a CertificateVerify message signed with RSA PKCS1 signatures (which must be refused by spec) [GnuTLS issue #682](https://gitlab.com/gnutls/gnutls/issues/682)
 * Incorrect handling of fragmented handshake protocol messages post-handshake [OpenSSL Bug #8189](https://github.com/openssl/openssl/issues/8189), [GnuTLS issue #699](https://gitlab.com/gnutls/gnutls/issues/699), [NSS Bug #1526354](https://bugzilla.mozilla.org/show_bug.cgi?id=1526354)
 * Incorrect alerts sent by NSS for signature algorithms forbidden in TLS 1.3 [NSS bug #1535630](https://bugzilla.mozilla.org/show_bug.cgi?id=1535630)
