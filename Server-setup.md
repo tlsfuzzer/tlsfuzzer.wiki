@@ -34,6 +34,7 @@ The configurations listed below set up the servers with just one or two certific
 1. Large client and/or server certificates (e.g. https://10000-sans.badssl.com/ )
 1. key stored on an HSM or smartcard (as card may not support all signature methods or hashes)
 1. specific extension or feature of protocol being disabled, enabled and mandated (e.g. difference in behaviour when safe renegotiation is enabled vs. when it is required for connection)
+1. server running under valgrind
 
 ## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
