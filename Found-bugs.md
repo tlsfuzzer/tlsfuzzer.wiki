@@ -2,6 +2,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 
 # Security issues
 * Small subgroup attacks on NSS: [CVE-2016-8635](https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2016-8635)
+* Double free in GnuTLS caused by invalid message flow: [CVE-2019-3836](https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-3836), [GnuTLS bug #704](https://gitlab.com/gnutls/gnutls/issues/704)
 
 # Session resumption issues
 * GnuTLS ignores advertised ciphers in ClientHello that resumes a session [GnuTLS bug #657](https://gitlab.com/gnutls/gnutls/issues/657)
