@@ -13,6 +13,7 @@ This is a list of things that is good to keep in mind when creating a script.
 * **disabled codepoints** - are the disabled codepoints not causing issues when they are advertised together with the good codepoints (e.g. MD5 hashes in signature_algorithms)
 * **duplicated codepoints** - are duplicated entries (items with the same values) allowed for the field, if not, are they rejected? What happens if we send a lot of duplicated, known, but unsupported (or disabled) entries before sending something that the server likes? (check if server does not abort parsing after filling a short list of known values)
   * Note: unless a definition for a particular list does not prohibit duplicated values (like for key_shares or extensions as a whole), duplicated values are _allowed_
+* **invalid combinations** - check if a different codepoint can't be used in place of a correct one, like a RSA signature with a RSA certificate but advertised as an ECDSA signature, or a `ecdsa_secp521r1_sha512` signature with a secp256r1 certificate in TLSv1.3 (to verify that the peer checks the whole value and does not short-circuit some checks)
 * **large lists** - check if the server will process a list that is of maximum size but is otherwise well-formed (check if server does not have inherent limits for processing)
   * specifically when the only defined (expected to be supported) values are the very last ones in the list
 * **empty values** - a lot of arrays in TLS have minimal length greater than zero, check if such empty values are rejected
