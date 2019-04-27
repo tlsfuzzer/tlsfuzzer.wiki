@@ -33,6 +33,7 @@ The configurations listed below set up the servers with just one or two certific
 1. integrated with different applications (as callbacks may cause the behaviour to be very different than vanilla library, or the application may use the API incorrectly – [CVE-2019-1559](https://nvd.nist.gov/vuln/detail/CVE-2019-1559))
 1. Large client and/or server certificates (e.g. https://10000-sans.badssl.com/ )
 1. key stored on an HSM or smartcard (as card may not support all signature methods or hashes)
+   * smartcard with different features supported – rsa-pss supported natively vs not, SHA-384 supported vs not, etc
 1. specific extension or feature of protocol being disabled, enabled and mandated (e.g. difference in behaviour when safe renegotiation is enabled vs. when it is required for connection)
 1. server running under valgrind, compiled with asan, ubsan, etc.
 1. force-enabled features that are deprecated in later protocol versions (e.g. PKCS#1 SHA-1 signatures enabled through config option while negotiating TLS 1.3 or secp256k1 curve enabled and TLS 1.3 negotiated)
