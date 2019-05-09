@@ -37,6 +37,7 @@ The configurations listed below set up the servers with just one or two certific
 1. specific extension or feature of protocol being disabled, enabled and mandated (e.g. difference in behaviour when safe renegotiation is enabled vs. when it is required for connection)
 1. server running under valgrind, compiled with asan, ubsan, etc.
 1. force-enabled features that are deprecated in later protocol versions (e.g. PKCS#1 SHA-1 signatures enabled through config option while negotiating TLS 1.3 or secp256k1 curve enabled and TLS 1.3 negotiated)
+1. server running on different hardware (e.g. one that has assembly implementation of a "stitched" cipher vs one that doesn't, AES-NI vs no hardware acceleration, etc.)
 
 ## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
