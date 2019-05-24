@@ -25,5 +25,6 @@ This is a list of things that is good to keep in mind when creating a script.
    * also check if adding it in 2nd CH or dropping it in 2nd CH is detected
 * **TLS 1.3 padding** - if the extension is related to handling records, how does it interact with TLS 1.3 record layer padding? do the limits apply to padding or not?
 * **0-RTT** - does it impact handling of early_data messages?
+* **version confusion** - do values or messages valid in one version are rejected in another? (e.g. `rsa_pkcs1_sha224` signatures rejected in TLS 1.3 or KeyUpdate message rejected in TLS 1.2)
 * **documentation** - does the script describe (in _printed_ messages) what is the general purpose of the script?
 * **version** - does the script report the version of the performed tests? (this should be a monotonic value increased with every change to the test scenarios)
