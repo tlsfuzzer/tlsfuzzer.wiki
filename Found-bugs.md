@@ -49,6 +49,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * GnuTLS servers respond with an incorrect error value when a client tries to send a CertificateVerify message signed with RSA PKCS1 signatures (which must be refused by spec) [GnuTLS issue #682](https://gitlab.com/gnutls/gnutls/issues/682)
 * Incorrect handling of fragmented handshake protocol messages post-handshake [OpenSSL Bug #8189](https://github.com/openssl/openssl/issues/8189), [GnuTLS issue #699](https://gitlab.com/gnutls/gnutls/issues/699), [NSS Bug #1526354](https://bugzilla.mozilla.org/show_bug.cgi?id=1526354)
 * Incorrect alerts sent by NSS for signature algorithms forbidden in TLS 1.3 [NSS bug #1535630](https://bugzilla.mozilla.org/show_bug.cgi?id=1535630)
+* NSS does not reject malformed FFDHE key shares in TLS 1.3 [NSS bug #1554760](https://bugzilla.mozilla.org/show_bug.cgi?id=1554760)
 
 # Protocol handling issues
 * OpenSSL can't handle record-layer split GET requests [OpenSSL bug #8188](https://github.com/openssl/openssl/issues/8188)
