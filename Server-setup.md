@@ -29,7 +29,7 @@ The configurations listed below set up the servers with just one or two certific
 1. session tickets enabled vs disabled (session ID behaviour in TLS 1.2)
 1. support for TLS 1.3 0-RTT enabled vs disabled (e.g. even with 0-RTT disabled, the server needs to still be able to process 0-RTT Client Hello)
 1. supported versions enabled (e.g. when server that implements TLS 1.2 but enables TLS 1.1 as the highest one receives FALLBACK_SCSV in TLS 1.1 ClientHello, it MUST NOT abort the connection)
-1. changes to configuration before session is established and resumed (e.g. resuming a session with a cipher that is now disabled)
+1. changes to configuration before session is established and resumed (e.g. resuming a session with a cipher that is now disabled or processing 0-RTT data with cipher that is now disabled)
 1. integrated with different applications (as callbacks may cause the behaviour to be very different than vanilla library, or the application may use the API incorrectly – [CVE-2019-1559](https://nvd.nist.gov/vuln/detail/CVE-2019-1559))
 1. Large client and/or server certificates (e.g. https://10000-sans.badssl.com/ )
 1. key stored on an HSM or smartcard (as card may not support all signature methods or hashes)
