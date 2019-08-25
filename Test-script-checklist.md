@@ -30,3 +30,4 @@ This is a list of things that is good to keep in mind when creating a script.
 20. **version confusion** - do values or messages valid in one version are rejected in another? (e.g. `rsa_pkcs1_sha224` signatures rejected in TLS 1.3 or KeyUpdate message rejected in TLS 1.2)
 21. **documentation** - does the script describe (in _printed_ messages) what is the general purpose of the script?
 22. **version** - does the script report the version of the performed tests? (this should be a monotonic value increased with every change to the test scenarios)
+23. **protocol version/protocol type** - is the scenario applicable to other versions of TLS? is it applicable to DTLS?
