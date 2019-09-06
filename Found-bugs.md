@@ -40,6 +40,8 @@ Some of the bugs that were found or for which convenient reproducers were create
 * OpenSSL handles extended_master_secret extension with renegotiation incorrectly [OpenSSL Bug #9754](https://github.com/openssl/openssl/issues/9754)
 * OpenSSL does not allow changing negotiated ALPN protocol in renegotiation [OpenSSL bug #2767](https://github.com/openssl/openssl/issues/2767)
 * OpenSSL does not send an alert when there is a mismatch between protocols supported by client and server [OpenSSL bug #2708](https://github.com/openssl/openssl/issues/2708)
+* OpenSSL sends wrong alert on resuming a session while dropping the Extended Master Secret extension. [OpenSSL bug#9791](https://github.com/openssl/openssl/issues/9791)
+* GnuTLS accepts both renegotiation_info and SCSV at once [GnuTLS bug#828](https://gitlab.com/gnutls/gnutls/issues/828)
 
 # TLS 1.3 issues
 * CCS sending in HRR handshake sent at wrong time [GnuTLS Bug #469](https://gitlab.com/gnutls/gnutls/issues/469)
