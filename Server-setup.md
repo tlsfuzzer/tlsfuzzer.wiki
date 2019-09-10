@@ -116,6 +116,7 @@ git pull origin master
 
 Then you can compile it again, as in the steps above:
 ```
+make clean
 ./config no-shared
 make -j4
 ```
