@@ -14,7 +14,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * NSS does not allow maximum padding with large data payload with *_CBC_SHA384 ciphers [MZBZ#1580286](https://bugzilla.mozilla.org/show_bug.cgi?id=1580286)
 
 # State machine issues
-* handling multiplexed Application Data and Hanshake messages during renegotiation: [OpenSSL Bug #3712](https://rt.openssl.org/Ticket/Display.html?id=3712&user=guest&pass=guest), [GnuTLS Bug #39](https://gitlab.com/gnutls/gnutls/issues/39), [Mozilla Bug #1208474](https://bugzilla.mozilla.org/show_bug.cgi?id=1208474)
+* handling multiplexed Application Data and Handshake messages during renegotiation: [OpenSSL Bug #3712](https://rt.openssl.org/Ticket/Display.html?id=3712&user=guest&pass=guest), [GnuTLS Bug #39](https://gitlab.com/gnutls/gnutls/issues/39), [Mozilla Bug #1208474](https://bugzilla.mozilla.org/show_bug.cgi?id=1208474)
 
 # Message parser issues
 * handling big Client Hello messages [OpenSSL Bug #4063](https://rt.openssl.org/Ticket/Display.html?id=4063&user=guest&pass=guest), [OpenSSL Bug#8293](https://github.com/openssl/openssl/issues/8293), [Mozilla Bug #1530753](https://bugzilla.mozilla.org/show_bug.cgi?id=1530753)
