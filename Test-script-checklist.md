@@ -12,7 +12,7 @@ This is a list of things that is good to keep in mind when creating a script.
 5. **client certificates** - is the feature related to handling certificates, does the client need to send it too when the server asked for the extension in CertificateRequest (TLS 1.3)?
 6. **virtual hosts** - can the behaviour be different for different virtual hosts, either defined by different SNI/server_name or by ALPN? If not explicitly allowed, is the behaviour the same?
 7. **undefined codepoints** - can it be used with undefined code points (see for example at signature_algorithms extension), are they ignored by server, what happens if the connection has only undefined (essentially unknown to server) points; use the undefined code points _first_ then place well known – after all if new types are added, they should be more secure than the old types...
-8. **disabled codepoints** - are the disabled codepoints not causing issues when they are advertised together with the good codepoints (e.g. MD5 hashes in signature_algorithms)
+8. **disabled codepoints** - are the disabled codepoints not causing issues when they are advertised together with the good codepoints (e.g. MD5 hashes in signature_algorithms, Koblitz curves in supported_groups in TLS 1.3)
 9. **duplicated codepoints** - are duplicated entries (items with the same values) allowed for the field, if not, are they rejected? What happens if we send a lot of duplicated, known, but unsupported (or disabled) entries before sending something that the server likes? (check if server does not abort parsing after filling a short list of known values)
    * Note: unless a definition for a particular list does not prohibit duplicated values (like for key_shares or extensions as a whole), duplicated values are _allowed_
 10. **invalid combinations** - check if a different codepoint can't be used in place of a correct one, like a RSA signature with a RSA certificate but advertised as an ECDSA signature, or a `ecdsa_secp521r1_sha512` signature with a secp256r1 certificate in TLSv1.3 (to verify that the peer checks the whole value and does not short-circuit some checks)
@@ -31,6 +31,7 @@ This is a list of things that is good to keep in mind when creating a script.
 21. **documentation** - does the script describe (in _printed_ messages) what is the general purpose of the script?
 22. **version** - does the script report the version of the performed tests? (this should be a monotonic value increased with every change to the test scenarios)
 23. **protocol version/protocol type** - is the scenario applicable to other versions of TLS? is it applicable to DTLS?
-24. **interaction with other extensions** - is the scenario also application or interacts with other extensions?
+24. **interaction with other extensions** - is the scenario also application dependant or interacts with other extensions?
     1. `extended_master_secret` - is the scenario interacting with derived secrets of keys?
     2. `encrypt_then_mac` (EtM) - is the scenario interacting with record layer? record sizes? ciphers?
+25. **renegotiation and resumption** - how does the extension behave when the renegotiation and resumption is combined, especially when the resumed session had the status of extension different than the session in which the renegotiation happens. See also 3. and 4.
