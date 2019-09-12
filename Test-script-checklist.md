@@ -34,4 +34,4 @@ This is a list of things that is good to keep in mind when creating a script.
 24. **interaction with other extensions** - is the scenario also application dependant or interacts with other extensions?
     1. `extended_master_secret` - is the scenario interacting with derived secrets of keys?
     2. `encrypt_then_mac` (EtM) - is the scenario interacting with record layer? record sizes? ciphers?
-25. **renegotiation and resumption** - how does the extension behave when the renegotiation and resumption is combined, especially when the resumed session had the status of extension different than the session in which the renegotiation happens. See also 3. and 4.
+25. **renegotiation and resumption** - how does the extension behave when the renegotiation and resumption is combined, especially when the resumed session had the status of extension different than the session in which the renegotiation happens. See also 3. and 4. (no support for such test cases, see [#591](https://github.com/tomato42/tlsfuzzer/issues/591))
