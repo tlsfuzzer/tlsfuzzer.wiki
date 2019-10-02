@@ -39,6 +39,7 @@ The configurations listed below set up the servers with just one or two certific
 1. server running under valgrind, compiled with asan, ubsan, etc.
 1. force-enabled features that are deprecated in later protocol versions (e.g. PKCS#1 SHA-1 signatures enabled through config option while negotiating TLS 1.3 or secp256k1 curve enabled and TLS 1.3 negotiated)
 1. server running on different hardware (e.g. one that has assembly implementation of a "stitched" cipher vs one that doesn't, AES-NI vs no hardware acceleration, SSE3 vs no SSE3, etc.)
+1. interaction between server implementation versions with session resumption – what happens if a session started with previous version of library is resumed with a new one (requires both versions to use the same ticket encryption key)
 
 ## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
