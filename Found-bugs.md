@@ -29,6 +29,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * GnuTLS doesn't parse full list of extensions in Client Hello [GnuTLS Bug #84](https://gitlab.com/gnutls/gnutls/issues/84)
 * OpenSSL doesn't verify legacy_version in Client Hello [OpenSSL#6600](https://github.com/openssl/openssl/issues/6600)
 * NSS doesn't correctly handle empty Alert messages [NSS #1471656](https://bugzilla.mozilla.org/show_bug.cgi?id=1471656)
+* OpenSSL doesn't send expected alerts for too small ciphertext records in some situations [OpenSSL#10093](https://github.com/openssl/openssl/pull/10093) (not a security issue as the rejection is based completely on their length)
 
 # Extension handling issues
 * OpenSSL does not correctly parse or verify server_name extension [OpenSSL Bug #1771](https://github.com/openssl/openssl/issues/1771)
