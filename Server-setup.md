@@ -55,16 +55,21 @@ The servers require keys and certificates to function, following commands can be
    x509KeyGen ca
    x509KeyGen server
    x509KeyGen client
+   x509KeyGen -t ecdsa -s prime256v1 server-p256
+   x509KeyGen -t ecdsa -s prime256v1 client-p256
    ```
 1. Sign certificates:
    ```
    x509SelfSign ca
    x509CertSign --CA ca server
+   x509CertSign --CA ca --DN "O=P-256 server" --DN 'CN=localhost' server-p256
    x509CertSign --CA ca -t webclient client
+   x509CertSign --CA ca -t webclient --DN "CN=P-256 Client" client-p256
    ```
 1. Export key and certificate to PKCS#12 files:
    ```
    x509Key --pkcs12 --with-cert server
+   x509Key --pkcs12 --with-cert server-p256
    ```
 1. Generate NSS database and import keys and certificates to it
    ```
@@ -72,6 +77,7 @@ The servers require keys and certificates to function, following commands can be
    certutil -N -d sql:/tmp/nssdb --empty-password
    certutil -A -d sql:/tmp/nssdb -n ca -i /tmp/ca/cert.pem -t 'cTC,cTC,' -a
    pk12util -i /tmp/server/bundle.p12 -d sql:/tmp/nssdb -W ''
+   pk12util -i /tmp/server-p256/bundle.p12 -d sql:/tmp/nssdb -W ''
    ```
 1. Return to previous directory
    ```
@@ -99,13 +105,15 @@ The servers require keys and certificates to function, following commands can be
 #### Regular configuration
 ```
 apps/openssl s_server -www -key /tmp/server/key.pem -cert \
-/tmp/server/cert.pem
+/tmp/server/cert.pem -dkey /tmp/server-p256/key.pem -dcert \
+/tmp/server-p256/cert.pem
 ```
 
 #### With client certificates
 ```
 apps/openssl s_server -www -key /tmp/server/key.pem -cert \
-/tmp/server/cert.pem -verify 1 -CAfile /tmp/ca/cert.pem
+/tmp/server/cert.pem -verify 1 -CAfile /tmp/ca/cert.pem \
+-dkey /tmp/server-p256/key.pem -dcert /tmp/server-p256/cert.pem
 ```
 
 ### Updating
