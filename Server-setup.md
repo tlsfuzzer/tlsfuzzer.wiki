@@ -206,13 +206,15 @@ NSS_DIR="$(pwd)/dist/$(cat dist/latest)"
 Start the server:
 ```
 LD_LIBRARY_PATH="$NSS_DIR/lib" "$NSS_DIR/bin/selfserv" -d \
-sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n server -u
+sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n server \
+-e server-p256 -u
 ```
 
 Or one that asks for client certificates:
 ```
 LD_LIBRARY_PATH="$NSS_DIR/lib" "$NSS_DIR/bin/selfserv" -d \
-sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n server -u -r
+sql:/tmp/nssdb -p 4433 -V tls1.0: -H 1 -n server \
+-e server-p256 -u -r
 ```
 
 ### Updating
@@ -251,6 +253,7 @@ cd tlslite-ng
 PYTHONPATH=. python scripts/tls.py server -c tests/serverX509Cert.pem \
 -k tests/serverX509Key.pem localhost:4433
 ```
+_Note: tlslite-ng does not support setting two certificates at the same time_
 
 Or one that asks for client certificates:
 ```
