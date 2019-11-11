@@ -61,6 +61,8 @@ Some of the bugs that were found or for which convenient reproducers were create
 * NSS does not reject malformed FFDHE key shares in TLS 1.3 [NSS bug #1554760](https://bugzilla.mozilla.org/show_bug.cgi?id=1554760)
 * OpenSSL does handles client that sends CertificateVerify signed with disabled signature algorithm incorrectly [OpenSSL bug #8443](https://github.com/openssl/openssl/issues/8443)
 * OpenSSL supports groups that have been deprecated for use in TLS 1.3 [OpenSSL bug #8369](https://github.com/openssl/openssl/issues/8369)
+* OpenSSL sends malformed status_request extension in CertificateRequest [OpenSSL bug #9767](https://github.com/openssl/openssl/issues/9767)
+* OpenSSL server will send the cookie extension in CertificateRequest [OpenSSL bug #10413](https://github.com/openssl/openssl/issues/10413)
 
 # Protocol handling issues
 * OpenSSL can't handle record-layer split GET requests [OpenSSL bug #8188](https://github.com/openssl/openssl/issues/8188)
