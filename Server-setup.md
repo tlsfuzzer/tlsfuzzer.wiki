@@ -250,15 +250,18 @@ Note, it depends on python ecdsa module, see its README.md file for details.
 ### Running the tlslite-ng server
 ```
 cd tlslite-ng
-PYTHONPATH=. python scripts/tls.py server -c tests/serverX509Cert.pem \
--k tests/serverX509Key.pem localhost:4433
+PYTHONPATH=. python scripts/tls.py server \
+-c tests/serverX509Cert.pem -k tests/serverX509Key.pem \
+-c tests/serverECCert.pem -k tests/serverECKey.pem \
+localhost:4433
 ```
-_Note: tlslite-ng does not support setting two certificates at the same time_
 
 Or one that asks for client certificates:
 ```
-PYTHONPATH=. python scripts/tls.py server -c tests/serverX509Cert.pem \
--k tests/serverX509Key.pem --reqcert localhost:4433
+PYTHONPATH=. python scripts/tls.py server \
+-c tests/serverX509Cert.pem -k tests/serverX509Key.pem \
+-c tests/serverECCert.pem -k tests/serverECKey.pem \
+--reqcert localhost:4433
 ```
 
 ### Updating
