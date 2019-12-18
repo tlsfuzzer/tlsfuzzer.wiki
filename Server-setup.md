@@ -46,37 +46,37 @@ The servers require keys and certificates to function, following commands can be
 
 1. Download and import bash library:
    ```
-   pushd /tmp
-   wget https://raw.githubusercontent.com/redhat-qe-security/certgen/master/certgen/lib.sh
+   pushd /tmp &&
+   wget https://raw.githubusercontent.com/redhat-qe-security/certgen/master/certgen/lib.sh &&
    source lib.sh
    ```
 1. Generate keys:
    ```
-   x509KeyGen ca
-   x509KeyGen server
-   x509KeyGen client
-   x509KeyGen -t ecdsa -s prime256v1 server-p256
+   x509KeyGen ca &&
+   x509KeyGen server &&
+   x509KeyGen client &&
+   x509KeyGen -t ecdsa -s prime256v1 server-p256 &&
    x509KeyGen -t ecdsa -s prime256v1 client-p256
    ```
 1. Sign certificates:
    ```
-   x509SelfSign ca
-   x509CertSign --CA ca server
-   x509CertSign --CA ca --DN "O=P-256 server" --DN 'CN=localhost' server-p256
-   x509CertSign --CA ca -t webclient client
+   x509SelfSign ca &&
+   x509CertSign --CA ca server &&
+   x509CertSign --CA ca --DN "O=P-256 server" --DN 'CN=localhost' server-p256 &&
+   x509CertSign --CA ca -t webclient client &&
    x509CertSign --CA ca -t webclient --DN "CN=P-256 Client" client-p256
    ```
 1. Export key and certificate to PKCS#12 files:
    ```
-   x509Key --pkcs12 --with-cert server
+   x509Key --pkcs12 --with-cert server &&
    x509Key --pkcs12 --with-cert server-p256
    ```
 1. Generate NSS database and import keys and certificates to it
    ```
-   mkdir /tmp/nssdb
-   certutil -N -d sql:/tmp/nssdb --empty-password
-   certutil -A -d sql:/tmp/nssdb -n ca -i /tmp/ca/cert.pem -t 'cTC,cTC,' -a
-   pk12util -i /tmp/server/bundle.p12 -d sql:/tmp/nssdb -W ''
+   mkdir /tmp/nssdb &&
+   certutil -N -d sql:/tmp/nssdb --empty-password &&
+   certutil -A -d sql:/tmp/nssdb -n ca -i /tmp/ca/cert.pem -t 'cTC,cTC,' -a &&
+   pk12util -i /tmp/server/bundle.p12 -d sql:/tmp/nssdb -W '' &&
    pk12util -i /tmp/server-p256/bundle.p12 -d sql:/tmp/nssdb -W ''
    ```
 1. Return to previous directory
