@@ -59,7 +59,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * GnuTLS servers respond with an incorrect error value when a client tries to send a CertificateVerify message signed with RSA PKCS1 signatures (which must be refused by spec) [GnuTLS issue #682](https://gitlab.com/gnutls/gnutls/issues/682)
 * Incorrect handling of fragmented handshake protocol messages post-handshake [OpenSSL Bug #8189](https://github.com/openssl/openssl/issues/8189), [GnuTLS issue #699](https://gitlab.com/gnutls/gnutls/issues/699), [NSS Bug #1526354](https://bugzilla.mozilla.org/show_bug.cgi?id=1526354)
 * Incorrect alerts sent by NSS for signature algorithms forbidden in TLS 1.3 [NSS bug #1535630](https://bugzilla.mozilla.org/show_bug.cgi?id=1535630)
-* NSS does not reject malformed FFDHE key shares in TLS 1.3 [NSS bug #1554760](https://bugzilla.mozilla.org/show_bug.cgi?id=1554760), similar issue in GnuTLS: [gnutls/gnutls#907](https://gitlab.com/gnutls/gnutls/issues/907)
+* NSS does not reject malformed FFDHE key shares in TLS 1.3 [NSS bug #1554760](https://bugzilla.mozilla.org/show_bug.cgi?id=1554760), similar issue in GnuTLS: [gnutls/gnutls#907](https://gitlab.com/gnutls/gnutls/issues/907), and similar one in OpenSSL: [openssl/openssl#10843](https://github.com/openssl/openssl/issues/10843)
 * OpenSSL does handles client that sends CertificateVerify signed with disabled signature algorithm incorrectly [OpenSSL bug #8443](https://github.com/openssl/openssl/issues/8443)
 * OpenSSL supports groups that have been deprecated for use in TLS 1.3 [OpenSSL bug #8369](https://github.com/openssl/openssl/issues/8369)
 * OpenSSL sends malformed status_request extension in CertificateRequest [OpenSSL bug #9767](https://github.com/openssl/openssl/issues/9767)
