@@ -143,7 +143,7 @@ make -j4
    (`texlive` is probably an overkill)
 1. Download the code:
    ```
-   git clone git@gitlab.com:gnutls/gnutls.git
+   git clone https://gitlab.com/gnutls/gnutls.git
    ```
 1. Configure so that it is easy to run:
    ```
