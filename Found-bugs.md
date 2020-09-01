@@ -67,6 +67,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * OpenSSL server will send the cookie extension in CertificateRequest [OpenSSL bug #10413](https://github.com/openssl/openssl/issues/10413)
 * bad interaction between PHA and KeyUpdate in NSS (with connection being dropped) [NSS bug #1601402](https://bugzilla.mozilla.org/show_bug.cgi?id=1601402)
 * GnuTLS does not detect duplicated key share entries in Client Hello [gnutls/gnutls#907](https://gitlab.com/gnutls/gnutls/issues/907), [gnutls/gnutls#908](https://gitlab.com/gnutls/gnutls/issues/908), same for OpenSSL: [openssl/openssl#10844](https://github.com/openssl/openssl/issues/10844)
+* NSS does not correctly handle encrypted TLS 1.3 records that are all padding (the payload is all zero, including content_type byte_: [NSS bug #1662515](https://bugzilla.mozilla.org/show_bug.cgi?id=1662515)
 
 # Protocol handling issues
 * OpenSSL can't handle record-layer split GET requests [OpenSSL bug #8188](https://github.com/openssl/openssl/issues/8188)
