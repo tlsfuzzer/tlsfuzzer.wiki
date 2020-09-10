@@ -4,6 +4,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * Small subgroup attacks on NSS: [CVE-2016-8635](https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2016-8635)
 * Segmentation fault in GnuTLS caused by parsing `status_request` extension with non-empty responder-id's [CVE-2017-7507](https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2017-7507)
 * Double free in GnuTLS caused by invalid message flow: [CVE-2019-3836](https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-3836), [GnuTLS bug #704](https://gitlab.com/gnutls/gnutls/issues/704)
+* NSS won't set a downgrade sentinel for connections that negotiate TLS 1.0 or TLS 1.1 [Mozilla Bug #1513586](https://bugzilla.mozilla.org/show_bug.cgi?id=1513586)
 
 # Session resumption issues
 * GnuTLS ignores advertised ciphers in ClientHello that resumes a session [GnuTLS bug #657](https://gitlab.com/gnutls/gnutls/issues/657)
