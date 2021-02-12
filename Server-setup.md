@@ -36,10 +36,11 @@ The configurations listed below set up the servers with just one or two certific
 1. key stored on an HSM or smartcard (as card may not support all signature methods or hashes)
    * smartcard with different features supported – rsa-pss supported natively vs not, SHA-384 supported vs not, etc
 1. specific extension or feature of protocol being disabled, enabled and mandated (e.g. difference in behaviour when safe renegotiation is enabled vs. when it is required for connection, or when PHA is enabled)
-1. server running under valgrind, compiled with asan, ubsan, etc.
+1. server running under valgrind, compiled with asan, ubsan, etc. Verification that it doesn't suffer from unbounded memory growth (accounted for, but not promptly freed memory)
 1. force-enabled features that are deprecated in later protocol versions (e.g. PKCS#1 SHA-1 signatures enabled through config option while negotiating TLS 1.3 or secp256k1 curve enabled and TLS 1.3 negotiated)
 1. server running on different hardware (e.g. one that has assembly implementation of a "stitched" cipher vs one that doesn't, AES-NI vs no hardware acceleration, SSE3 vs no SSE3, etc.)
 1. interaction between server implementation versions with session resumption – what happens if a session started with previous version of library is resumed with a new one or vice versa (requires both versions to use the same ticket encryption key)
+
 
 ## Keys and Certificates
 The servers require keys and certificates to function, following commands can be used to generate them and prepare for use with different libraries:
