@@ -69,7 +69,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * bad interaction between PHA and KeyUpdate in NSS (with connection being dropped) [NSS bug #1601402](https://bugzilla.mozilla.org/show_bug.cgi?id=1601402)
 * GnuTLS does not detect duplicated key share entries in Client Hello [gnutls/gnutls#907](https://gitlab.com/gnutls/gnutls/issues/907), [gnutls/gnutls#908](https://gitlab.com/gnutls/gnutls/issues/908), same for OpenSSL: [openssl/openssl#10844](https://github.com/openssl/openssl/issues/10844)
 * NSS and GnuTLS do not correctly handle encrypted TLS 1.3 records that are all padding (the payload is all zero, including content_type byte_: [NSS bug #1662515](https://bugzilla.mozilla.org/show_bug.cgi?id=1662515), [GnuTLS bug #1082](https://gitlab.com/gnutls/gnutls/-/issues/1082)
-* NSS doesn't reject CCS messages after handshake in RFC described way [NSS bug #1507179](https://bugzilla.mozilla.org/show_bug.cgi?id=1507179)
+* NSS and GnuTLS don't reject CCS messages after handshake in RFC described way [NSS bug #1507179](https://bugzilla.mozilla.org/show_bug.cgi?id=1507179), [GnuTLS bug #618](https://gitlab.com/gnutls/gnutls/-/issues/618)
 
 
 # Protocol handling issues
