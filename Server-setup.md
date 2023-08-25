@@ -294,7 +294,7 @@ Or one that asks for client certificates:
 $HOME/go/bin/server --http \
 --certfile tests/serverX509Cert.pem --keyfile tests/serverX509Key.pem \
 --certfile tests/serverECCert.pem --keyfile tests/serverECKey.pem \
---client-auth RequestClientCert
+--client-auth RequestClientCert \
 --address localhost:4433
 ```
 
