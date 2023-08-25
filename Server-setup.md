@@ -16,6 +16,7 @@ TODO: building the servers with clang with asan and ubsan enabled
 1. [GnuTLS](#gnutls)
 1. [NSS](#nss)
 1. [tlslite-ng](#tlslite-ng)
+1. [Go crypto/tls package](#go-cryptotls-package)
 
 ## Complete testing
 The configurations listed below set up the servers with just one or two certificates and fairly simple configurations. From experience, working with different versions of those implementations, to provide complete coverage of the implementations, the following settings are known to have impact on server behaviour (e.g. there were bugs which manifested themselves with use of SNI virtual host, but not against a 'default' host):
@@ -270,4 +271,35 @@ PYTHONPATH=. python scripts/tls.py server \
 To update, only downloading new code is necessary:
 ```
 git pull origin master
+```
+
+## Go `crypto/tls` package
+
+1. Install server program:
+   ```
+   unset GOPATH
+   go install github.com/ueno/go-tlsdriver/cmd/server@latest
+   ```
+
+### Running the server
+```
+$HOME/go/bin/server --http \
+--certfile tests/serverX509Cert.pem --keyfile tests/serverX509Key.pem \
+--certfile tests/serverECCert.pem --keyfile tests/serverECKey.pem \
+--address localhost:4433
+```
+
+Or one that asks for client certificates:
+```
+$HOME/go/bin/server --http \
+--certfile tests/serverX509Cert.pem --keyfile tests/serverX509Key.pem \
+--certfile tests/serverECCert.pem --keyfile tests/serverECKey.pem \
+--client-auth RequestClientCert
+--address localhost:4433
+```
+
+### Updating
+To update, only downloading new code is necessary:
+```
+go install github.com/ueno/go-tlsdriver/cmd/server@latest
 ```
