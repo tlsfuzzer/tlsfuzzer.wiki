@@ -17,6 +17,7 @@ TODO: building the servers with clang with asan and ubsan enabled
 1. [NSS](#nss)
 1. [tlslite-ng](#tlslite-ng)
 1. [Go crypto/tls package](#go-cryptotls-package)
+1. [Java](#java)
 
 ## Complete testing
 The configurations listed below set up the servers with just one or two certificates and fairly simple configurations. From experience, working with different versions of those implementations, to provide complete coverage of the implementations, the following settings are known to have impact on server behaviour (e.g. there were bugs which manifested themselves with use of SNI virtual host, but not against a 'default' host):
@@ -303,3 +304,21 @@ To update, only downloading new code is necessary:
 ```
 go install github.com/ueno/go-tlsdriver/cmd/server@latest
 ```
+
+## Java
+Like Go, Java doesn't ship with a command line utility to start a HTTPS server. The code that can be used to do that is in the `3rd-party-scripts` directory.
+
+1. Install the Java Development Kit (the `javac` command needs to be available)
+2. Convert the key into a Java Key Store (jks) file:
+   ```
+   openssl pkcs12 -export -in tests/serverX509Cert.pem -inkey tests/serverX509Key.pem -out key.p12 -name localhost -passout pass:
+   keytool -importkeystore -destkeystore testkey.jks -srckeystore key.p12 -srcstoretype PKCS12 -srcstorepass '' -deststorepass password
+   ```
+3. Compile the `SimpleHTTPSServer.java`:
+   ```
+   javac SimpleHTTPSServer.java
+   ```
+4. Make sure the `testkey.jks` is in the same directory as the `SimpleHTTPSServer.java` and start the server:
+   ```
+   java -cp . SimpleHTTPSServer
+   ```
