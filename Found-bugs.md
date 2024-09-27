@@ -81,6 +81,15 @@ Some of the bugs that were found or for which convenient reproducers were create
 # Protocol handling issues
 * OpenSSL can't handle record-layer split GET requests [OpenSSL bug #8188](https://github.com/openssl/openssl/issues/8188)
 
+# Compressed Certificate issues
+* Openssl bad_certificate instead of illegal_parameter alert in compressed certificate [OpenSSL bug #25469](https://github.com/openssl/openssl/issues/25469)
+* Openssl unexpected close of connection with compressed certificate [OpenSSL bug #25470](https://github.com/openssl/openssl/issues/25470)
+* Openssl bad_certificate instead of decode_error alert in compressed certificate [OpenSSL bug #25471](https://github.com/openssl/openssl/issues/25471)
+* Openssl unexpected close of connection with compressed certificate in s390x [OpenSSL bug #25473](https://github.com/openssl/openssl/issues/25473)
+* GnuTLS bad_certificate instead of decode_error alert in compressed certificate [GnuTLS bug #1584](https://gitlab.com/gnutls/gnutls/-/issues/1584)
+* bad_certificate instead of illegal_parameter alert in compressed certificate [GnuTLS bug #1585](https://gitlab.com/gnutls/gnutls/-/issues/1585)
+* GnuTLS padded compressed certificate extension doesn't throw an error [GnuTLS bug #1586](https://gitlab.com/gnutls/gnutls/-/issues/1586)
+
 # Generic searches
 Search upstream bug trackers for mentions of tlsfuzzer:
 * [gnutls](https://gitlab.com/gnutls/gnutls/issues?scope=all&utf8=%E2%9C%93&state=all&search=tlsfuzzer)
