@@ -76,7 +76,7 @@ Some of the bugs that were found or for which convenient reproducers were create
 * OpenSSL zlib-compressed certificates aren't interoperable [openssl/openssl#19520](https://github.com/openssl/openssl/issues/19520)
 * OpenSSL misinterprets compress_certificate values as single-octet-wide [openssl/openssl#19600](https://github.com/openssl/openssl/pull/19600)
 * GnuTLS accepts unsolicited CompressedCertificate when compression and/or specific algorithm aren't enabled [GnuTLS bug #1440](https://gitlab.com/gnutls/gnutls/-/issues/1440)
-
+* GnuTLS discards malformed CCS in TLS 1.3 without an alert [GnuTLS bug #1788](https://gitlab.com/gnutls/gnutls/-/issues/1788)
 
 # Protocol handling issues
 * OpenSSL can't handle record-layer split GET requests [OpenSSL bug #8188](https://github.com/openssl/openssl/issues/8188)
@@ -89,6 +89,9 @@ Some of the bugs that were found or for which convenient reproducers were create
 * GnuTLS bad_certificate instead of decode_error alert in compressed certificate [GnuTLS bug #1584](https://gitlab.com/gnutls/gnutls/-/issues/1584)
 * bad_certificate instead of illegal_parameter alert in compressed certificate [GnuTLS bug #1585](https://gitlab.com/gnutls/gnutls/-/issues/1585)
 * GnuTLS padded compressed certificate extension doesn't throw an error [GnuTLS bug #1586](https://gitlab.com/gnutls/gnutls/-/issues/1586)
+
+# Could not categorize, please do
+* GnuTLS processes two KeyUpdates in one record [GnuTLS bug #1789](https://gitlab.com/gnutls/gnutls/-/issues/1789)
 
 # Generic searches
 Search upstream bug trackers for mentions of tlsfuzzer:
